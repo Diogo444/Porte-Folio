@@ -1,8 +1,13 @@
+import tailwindcss from "@tailwindcss/vite";
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: false },
-  css: ["~/assets/css/global.css"],
+  css: ["~/assets/css/main.css"],
+  vite: {
+  plugins: [tailwindcss()],
+},
 
   hooks: {
     "pages:extend"(pages) {
@@ -20,19 +25,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: [
-        "/",
-        "/a-propos",
-        "/technologies",
-        "/contact",
-        "/mentions-legales",
-        "/politique-de-confidentialite",
-        "/projects/ginku",
-        "/projects/coursfinder",
-        "/projects/miam-dv",
-        "/projects/qrela",
-        "/sitemap.xml",
-      ],
+      routes: ["/", "/sitemap.xml"],
     },
     compressPublicAssets: true,
   },
@@ -40,7 +33,8 @@ export default defineNuxtConfig({
   routeRules: {
     "/**": {
       headers: {
-        "Content-Security-Policy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+        "Content-Security-Policy":
+          "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
         "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
         "Referrer-Policy": "strict-origin-when-cross-origin",
         "Strict-Transport-Security": "max-age=31536000",
@@ -133,5 +127,4 @@ export default defineNuxtConfig({
   },
 
   modules: ["@nuxt/scripts"],
-
 });

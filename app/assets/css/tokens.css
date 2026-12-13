@@ -1,0 +1,22 @@
+@theme {
+  --color-night: #151439;
+  --color-moonlight: #FAF3FC;
+  --color-lavender: #E9CDFA;
+}
+
+:root {
+  --color-background: var(--color-night);
+  --color-text: var(--color-moonlight);
+  --color-focus: var(--color-lavender);
+
+  /* Organisation des couches graphiques */
+  --z-background: 0;
+  --z-decoration: 10;
+  --z-content: 20;
+  --z-navigation: 50;
+  --z-overlay: 100;
+
+  /* Dimensions globales */
+  --layout-max-width: 90rem;
+  --layout-padding: clamp(1rem, 3vw, 3rem);
+}

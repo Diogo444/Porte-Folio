@@ -1,0 +1,29 @@
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: var(--z-overlay);
+  padding: 1rem 1.5rem;
+
+  background-color: var(--color-background);
+  color: var(--color-text);
+  border: 2px solid var(--color-focus);
+  border-radius: 0.5rem;
+
+  transform: translateY(calc(-100% - 2rem));
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
