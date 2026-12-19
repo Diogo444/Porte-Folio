@@ -1,14 +1,10 @@
+<script setup lang="ts">
+import crystalSvg from "~/assets/illustrations/cristal-magique.svg?raw";
+</script>
+
 <template>
   <div class="magical-crystal" aria-hidden="true">
-    <div class="crystal-art">
-      <img
-        src="/illustrations/decorations/cristal-magique.svg"
-        alt=""
-        width="400"
-        height="370"
-        decoding="async"
-      />
-    </div>
+    <div class="crystal-art" v-html="crystalSvg" />
   </div>
 </template>
 
@@ -26,7 +22,7 @@
   isolation: isolate;
 }
 
-.crystal-art > img,
+.crystal-art :deep(svg),
 .crystal-art::before,
 .crystal-art::after {
   grid-area: 1 / 1;
@@ -56,10 +52,42 @@
   mix-blend-mode: screen;
 }
 
-.magical-crystal img {
+.crystal-art :deep(svg) {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.crystal-art :deep(.orbit-light) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduce-motion="true"]) .crystal-art :deep(#cristal) {
+    animation: crystal-float 5s ease-in-out infinite;
+  }
+
+  html:not([data-reduce-motion="true"]) .crystal-art :deep(#aura) {
+    animation: crystal-aura 5s ease-in-out infinite;
+  }
+
+  html:not([data-reduce-motion="true"]) .crystal-art :deep(.orbit-light) {
+    display: inline;
+    filter: drop-shadow(0 0 3px #fff4ff);
+    animation: crystal-orbit 12s linear infinite;
+  }
+
+  /* Le second demi-tour passe devant les facettes. */
+  html:not([data-reduce-motion="true"]) .crystal-art :deep(.orbit-light-front) {
+    animation-delay: -6s;
+  }
+}
+
+@media (width < 64rem), (orientation: portrait) {
+  /* Laisser la pointe monter sous la bulle sans décaler la grille. */
+  .crystal-art {
+    translate: 0 5%;
+  }
 }
 
 @media (width >= 64rem) and (orientation: landscape) {

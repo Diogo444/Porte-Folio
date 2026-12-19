@@ -1,6 +1,14 @@
-/*
- * Animations globales du portfolio.
- *
- * Les animations spécifiques à un composant
- * restent dans le fichier Vue correspondant.
- */
+@keyframes crystal-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes crystal-aura {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+@keyframes crystal-orbit {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -100; }
+}

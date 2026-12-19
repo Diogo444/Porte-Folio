@@ -88,6 +88,8 @@
     <ellipse cx="200" cy="218" rx="112" ry="24" stroke="#ff64e8" stroke-width="8" filter="url(#da-cr-glow)"/>
     <ellipse cx="200" cy="218" rx="112" ry="24" stroke="#ffb0fa" stroke-width="4" filter="url(#da-cr-soft)"/>
     <path d="M88 218A112 24 0 0 1 312 218" stroke="#ffd8ff" stroke-width="1.5"/>
+    <path class="orbit-light" d="M88 218A112 24 0 0 1 312 218" pathLength="50"
+          stroke="#fff4ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 92"/>
   </g>
 
   <g id="cristal" stroke-linejoin="round">
@@ -108,18 +110,22 @@
     <use xlink:href="#da-cr-shape" fill="none" stroke="#fff5ff" stroke-width="1.65"/>
     <path d="M200 28 185 128 155 124M246 124 214 116 200 174" fill="none" stroke="#fff" stroke-width="1.2"/>
     <ellipse cx="200" cy="239" rx="24" ry="48" fill="url(#da-cr-light)"/>
-  </g>
-
-  <g id="anneau-avant" fill="none">
-    <path d="M88 218A112 24 0 0 0 312 218" stroke="#ffccfc" stroke-width="5.5" filter="url(#da-cr-soft)"/>
-    <path d="M88 218A112 24 0 0 0 312 218" stroke="url(#da-cr-orbit)" stroke-width="2.75" stroke-linecap="round"/>
-  </g>
-  <g id="eclats">
     <g fill="#fff8ff">
       <use xlink:href="#da-cr-star" transform="translate(200 25) scale(.8)"/>
       <use xlink:href="#da-cr-star" transform="translate(153 124) scale(.9)"/>
       <use xlink:href="#da-cr-star" transform="translate(214 116) scale(.7)"/>
       <use xlink:href="#da-cr-star" transform="translate(247 124) scale(1.05)"/>
+    </g>
+  </g>
+
+  <g id="anneau-avant" fill="none">
+    <path d="M88 218A112 24 0 0 0 312 218" stroke="#ffccfc" stroke-width="5.5" filter="url(#da-cr-soft)"/>
+    <path d="M88 218A112 24 0 0 0 312 218" stroke="url(#da-cr-orbit)" stroke-width="2.75" stroke-linecap="round"/>
+    <path class="orbit-light orbit-light-front" d="M312 218A112 24 0 0 1 88 218" pathLength="50"
+          stroke="#fff4ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 92"/>
+  </g>
+  <g id="eclats">
+    <g fill="#fff8ff">
       <use xlink:href="#da-cr-star" x="119" y="249"/>
       <use xlink:href="#da-cr-star" x="287" y="175"/>
       <use xlink:href="#da-cr-star" x="160" y="208"/>
