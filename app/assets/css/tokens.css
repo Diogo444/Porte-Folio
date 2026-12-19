@@ -1,22 +1,156 @@
-@theme {
-  --color-night: #151439;
+/* ========================================
+   01 — COULEURS PRIMITIVES
+   ======================================== */
+
+@theme static {
+  /* Night */
+  --color-night-950: #0B0A1F;
+  --color-night-800: #151439;
+  --color-night-600: #161845;
+  --color-night-400: #22204D;
+  --color-night-200: #343061;
+  --color-night-50: #504979;
+
+  /* Purple */
+  --color-purple-950: #261435;
+  --color-purple-800: #402052;
+  --color-purple-600: #5F2F80;
+  --color-purple-400: #9460B7;
+  --color-purple-200: #C59BE3;
+  --color-purple-50: #E9CDFA;
+
+  /* Pink */
+  --color-pink-950: #431B48;
+  --color-pink-800: #752875;
+  --color-pink-600: #AA45B3;
+  --color-pink-400: #E072E5;
+  --color-pink-200: #F2B1F5;
+  --color-pink-50: #FCE2FC;
+
+  /* Blue */
+  --color-blue-950: #141A45;
+  --color-blue-800: #25296D;
+  --color-blue-600: #363C90;
+  --color-blue-400: #656DD0;
+  --color-blue-200: #A6ACF4;
+  --color-blue-50: #E0E2FF;
+
+  /* Cyan */
+  --color-cyan-950: #102F38;
+  --color-cyan-800: #20505C;
+  --color-cyan-600: #378B98;
+  --color-cyan-400: #5DBDCB;
+  --color-cyan-200: #86E0E8;
+  --color-cyan-50: #D5FAFC;
+
+  /* Gold */
+  --color-gold-950: #392A16;
+  --color-gold-800: #735323;
+  --color-gold-600: #B98E46;
+  --color-gold-400: #E5C47E;
+  --color-gold-200: #F8EEC5;
+  --color-gold-50: #FFF9E8;
+
+  /* Neutres */
   --color-moonlight: #FAF3FC;
-  --color-lavender: #E9CDFA;
 }
 
-:root {
-  --color-background: var(--color-night);
-  --color-text: var(--color-moonlight);
-  --color-focus: var(--color-lavender);
+/* ========================================
+   02 — COULEURS SÉMANTIQUES
+   ======================================== */
 
-  /* Organisation des couches graphiques */
+@theme static inline {
+  --color-background: var(--color-night-800);
+
+  --color-surface: var(--color-night-400);
+  --color-surface-raised: var(--color-night-200);
+
+  --color-text-primary: var(--color-moonlight);
+  --color-text-secondary: var(--color-purple-50);
+  --color-text-muted: var(--color-purple-200);
+
+  --color-primary: var(--color-pink-400);
+  --color-primary-hover: var(--color-pink-200);
+  --color-on-primary: var(--color-night-950);
+
+  --color-secondary: var(--color-cyan-200);
+  --color-secondary-hover: var(--color-cyan-50);
+
+  --color-accent: var(--color-gold-200);
+
+  --color-border: var(--color-purple-400);
+  --color-focus: var(--color-purple-50);
+}
+
+/* ========================================
+   03 — TYPOGRAPHIE
+   ======================================== */
+
+@theme static {
+  /* Familles de polices */
+  --font-display:
+    "Cormorant Garamond Variable", Georgia, serif;
+
+  --font-sans:
+    "Nunito Sans Variable", system-ui, sans-serif;
+
+  /* Tailles */
+  --text-display: clamp(2.75rem, 2rem + 4vw, 6rem);
+  --text-heading-1: clamp(2rem, 1.5rem + 2.5vw, 4rem);
+  --text-heading-2: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+  --text-heading-3: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+
+  --text-body: 1.125rem;
+  --text-caption: 0.9375rem;
+
+  /* Hauteurs de ligne */
+  --leading-display: 1.1;
+  --leading-heading: 1.2;
+  --leading-body: 1.65;
+
+  /* Espacement des caractères */
+  --tracking-display: 0.02em;
+  --tracking-navigation: 0.025em;
+}
+
+/* ========================================
+   04 — FONDATIONS TECHNIQUES
+   ======================================== */
+
+:root {
+  /* Couches graphiques */
   --z-background: 0;
   --z-decoration: 10;
   --z-content: 20;
   --z-navigation: 50;
   --z-overlay: 100;
 
-  /* Dimensions globales */
+  /* Dimensions */
   --layout-max-width: 90rem;
   --layout-padding: clamp(1rem, 3vw, 3rem);
+}
+
+/* ========================================
+   05 — NAVIGATION
+   ======================================== */
+
+:root {
+  --navbar-height: 4.5rem;
+
+  --navbar-background: rgb(21 20 57 / 45%);
+  --navbar-border: rgb(197 155 227 / 35%);
+
+  --navbar-active-gradient:
+    linear-gradient(
+      135deg,
+      var(--color-purple-600),
+      var(--color-purple-800),
+      var(--color-purple-600)
+    );
+
+  --navbar-active-glow:
+    inset 0 0 10px rgb(224 114 229 / 45%),
+    0 0 12px rgb(224 114 229 / 35%);
+
+  --navbar-transition: 180ms ease;
 }

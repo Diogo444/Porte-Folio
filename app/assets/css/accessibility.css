@@ -21,6 +21,10 @@
 .skip-link:focus {
   transform: translateY(0);
 }
+::selection {
+  background-color: var(--color-purple-50);
+  color: var(--color-night-800);
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
