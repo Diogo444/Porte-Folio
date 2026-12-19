@@ -62,30 +62,33 @@
   color: var(--color-text-secondary);
 }
 
-@media (width > 1100px) {
-  @container (width < 46rem) {
-    .navbar-brand__identity {
-      display: none;
-    }
-  }
-}
-
-@media (max-width: 640px) {
+@container (width < 69rem) {
   .navbar-brand {
-    gap: 0.625rem;
+    justify-self: start;
+    gap: 0.675rem;
   }
 
   .navbar-brand__logo {
-    width: 3rem;
-    height: 3rem;
+    width: clamp(2.625rem, min(9cqi, 6.5dvh), 5rem);
+  }
+
+  .navbar-brand__identity {
+    padding-inline-start: 0.675rem;
+    border-inline-start: 1px solid var(--navbar-border);
   }
 
   .navbar-brand__name {
-    font-size: 1.125rem;
+    font-size: clamp(1rem, min(3.25cqi, 2.9dvh), 1.875rem);
   }
 
   .navbar-brand__role {
-    font-size: 0.8125rem;
+    font-size: clamp(0.75rem, min(2.25cqi, 2dvh), 1.25rem);
+  }
+}
+
+@container (width < 17rem) {
+  .navbar-brand__identity {
+    display: none;
   }
 }
 </style>

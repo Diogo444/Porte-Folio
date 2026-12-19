@@ -45,7 +45,7 @@ const technologies = [
       <span>Accessibilité</span>
     </li>
 
-    <li class="technology">
+    <li class="technology technology--more">
       <Sparkles class="sparkles-icon" :size="22" aria-hidden="true" />
       <span>et plus...</span>
     </li>
@@ -67,7 +67,7 @@ const technologies = [
   display: inline-flex;
   align-items: center;
   gap: clamp(0.375rem, 1.25cqi, 0.625rem);
-  font-size: clamp(0.875rem, 0.75 * var(--hero-scale, 1.25rem), 1.0625rem);
+  font-size: clamp(0.875rem, 0.72 * var(--hero-scale, 1.25rem), 1.0625rem);
   font-weight: 500;
   white-space: nowrap;
   color: var(--color-text-primary);
@@ -86,10 +86,25 @@ const technologies = [
   color: var(--color-purple-200);
 }
 
-@container (width < 32rem) {
+@media (width < 64rem), (orientation: portrait) {
   .home-technologies {
-    max-width: 22rem;
-    column-gap: 1.25rem;
+    gap: 0.5rem clamp(0.25rem, 5cqi - 0.5rem, 2.25rem);
+    margin-top: 0.7em;
+  }
+
+  .technology {
+    gap: 0.35em;
+    font-size: clamp(0.75rem, 2.25cqi, 1.25rem);
+    text-shadow: 0 1px 3px var(--color-night-950), 0 0 5px var(--color-night-950);
+  }
+
+  .technology :deep(svg) {
+    width: 1.5em;
+    height: auto;
+  }
+
+  .technology--more {
+    display: none;
   }
 }
 </style>

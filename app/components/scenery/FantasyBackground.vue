@@ -29,6 +29,9 @@
   grid-template: 100% / 100%;
   overflow: hidden;
   pointer-events: none;
+  /* Le ciel et la terrasse encadrent les cascades, dont la hauteur varie. */
+  border-image: url("/illustrations/backgrounds/home-mobile.webp")
+    500 0 670 fill / min(53vw, 31%) 0 46%;
 }
 
 .fantasy-background img,
@@ -40,30 +43,24 @@
 .fantasy-background img {
   z-index: -1;
   width: 100%;
-  height: 76%;
-  object-fit: cover;
-  object-position: 50% 75%;
+  height: 100%;
+  visibility: hidden;
 }
 
-/* Contraste derrière le texte et prolongement du sol sous Akari. */
 .fantasy-background::before {
   content: "";
-  background: linear-gradient(transparent, rgb(11 10 31 / 65%) 12% 35%, transparent 48%);
-}
-
-.fantasy-background::after {
-  content: "";
-  place-self: end center;
-  width: 100%;
-  height: 44%;
-  background: url("/illustrations/backgrounds/home-mobile.webp")
-    center bottom / max(100%, 43rem) 380% no-repeat;
-  mask-image: linear-gradient(transparent, black 28%);
+  background:
+    radial-gradient(ellipse 26rem 18% at 50% 22%, rgb(11 10 31 / 68%) 48%, transparent);
 }
 
 @media (width >= 64rem) and (orientation: landscape) {
+  .fantasy-background {
+    border-image: none;
+  }
+
   .fantasy-background img {
-    height: 100%;
+    visibility: visible;
+    object-fit: cover;
     object-position: 68% top;
   }
 
@@ -74,10 +71,11 @@
   }
 
   .fantasy-background::after {
+    content: "";
+    place-self: end center;
     width: 68%;
     height: 20%;
-    background-size: 110% 580%;
-    background-position: 50% 88%;
+    background: url("/illustrations/backgrounds/home-mobile.webp") 50% 88% / 110% 580% no-repeat;
     mask-image: radial-gradient(ellipse 48% 75% at 50% 75%, black 50%, transparent);
   }
 }

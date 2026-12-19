@@ -14,7 +14,9 @@
 
 <style scoped>
 .magical-crystal {
-  width: min(52vw, 20rem);
+  width: min(37vw, 17.5rem);
+  /* Rapprocher la pointe de la bulle et le socle des deux premières cartes. */
+  margin-block: clamp(-4.25rem, 2rem - 13vw, 0rem) -2vw;
   pointer-events: none;
   user-select: none;
 }
@@ -64,8 +66,10 @@
   .magical-crystal {
     /* La ligne de grille détermine la hauteur disponible pour le cristal. */
     width: 100%;
+    margin-block: 0;
     container-type: size;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     place-items: end center;
     min-height: 12rem;
   }

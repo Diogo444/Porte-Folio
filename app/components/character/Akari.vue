@@ -24,22 +24,23 @@ import DialogueBubble from "./DialogueBubble.vue";
 <style scoped>
 .akari {
   container-type: inline-size;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 31% minmax(0, 1fr);
   align-items: center;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  width: min(20rem, 77vw);
+  width: min(100%, 62rem);
   min-height: 0;
+  margin-block-start: 0.75rem;
 }
 
 .akari-dialogue {
-  flex-shrink: 0;
   z-index: 1;
 }
 
 .akari-character {
-  width: 100%;
+  grid-area: 1 / 1;
+  justify-self: end;
+  width: 120%;
+  max-width: none;
   min-height: 0;
   object-fit: contain;
   object-position: center bottom;
@@ -50,33 +51,33 @@ import DialogueBubble from "./DialogueBubble.vue";
   user-select: none;
 }
 
-@media (width >= 64rem) and (orientation: landscape) {
-  .akari {
-    container-type: size;
-    align-items: flex-end;
-    gap: 0;
-    width: min(100%, 45dvh);
-  }
-
-  /* Les ailes dépassent à gauche. Seule l’image rétrécit sous la bulle. */
+/* Le personnage longe le bouton du CV, la bulle reste sous les actions. */
+@container (width >= 22rem) {
   .akari-character {
-    width: 125%;
-    max-width: none;
-    max-height: 66dvh;
-    object-position: 25% bottom;
+    margin-block-start: max(-14cqi, -7rem);
   }
 }
 
-@media (40rem <= width < 64rem) and (orientation: landscape) {
+@media (width >= 64rem) and (orientation: landscape) {
   .akari {
-    flex-direction: row-reverse;
-    justify-content: center;
-    align-items: flex-start;
-    width: 100%;
+    container-type: size;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    width: min(100%, 45dvh);
+    margin-block-start: 0;
+  }
+
+  .akari-dialogue {
+    flex-shrink: 0;
   }
 
   .akari-character {
-    width: clamp(14rem, 29vw, 21rem);
+    margin-block-start: 0;
+    width: 125%;
+    max-height: 66dvh;
+    object-position: 25% bottom;
   }
 }
 </style>

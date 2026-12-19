@@ -52,7 +52,7 @@ import HomeTechnologies from "./HomeTechnologies.vue";
       d’expériences numériques accessibles, interactives et humaines.
     </p>
 
-    <HomeTechnologies id="explorer" tabindex="-1" />
+    <HomeTechnologies />
 
     <div class="hero-actions">
       <MagicButton variant="primary" to="#explorer">
@@ -156,7 +156,7 @@ import HomeTechnologies from "./HomeTechnologies.vue";
 
 .hero-slogan {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 1.875 * var(--hero-scale), 3rem);
+  font-size: clamp(1.5rem, 1.8 * var(--hero-scale), 3rem);
   font-weight: 600;
   font-style: italic;
   line-height: 1.1;
@@ -166,12 +166,8 @@ import HomeTechnologies from "./HomeTechnologies.vue";
     0 0 12px rgb(224 114 229 / 30%);
 }
 
-.hero-description,
-.hero-actions {
-  font-size: clamp(1rem, var(--hero-scale), 1.5rem);
-}
-
 .hero-description {
+  font-size: clamp(1rem, 0.97 * var(--hero-scale), 1.5rem);
   max-width: 31em;
   margin-top: 0.5rem;
 
@@ -181,49 +177,73 @@ import HomeTechnologies from "./HomeTechnologies.vue";
   text-shadow: 0 2px 6px var(--color-night-950);
 }
 
-#explorer:focus {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 0.375rem;
-  border-radius: 0.5rem;
-}
-
 .hero-actions {
   display: flex;
+  max-width: 100%;
+  font-size: clamp(1rem, var(--hero-scale), 1.5rem);
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.2em;
   margin-top: clamp(0.75rem, 6dvh - 1.85rem, 2rem);
 }
 
-@container (width < 32rem) {
+@media (width < 64rem), (orientation: portrait) {
   .hero-eyebrow {
-    gap: 0.375rem;
-    font-size: 0.8125rem;
-    letter-spacing: 0.1em;
+    gap: 0.75em;
+    font-size: clamp(0.6875rem, 2.2cqi, 1.125rem);
+    letter-spacing: 0.2em;
+    margin-bottom: 0.3em;
+  }
+
+  .hero-star {
+    font-size: 1.25em;
+  }
+
+  .hero-ornament--top {
+    contain: size;
+    aspect-ratio: 5 / 1;
+  }
+
+  .hero-ornament--bottom {
+    contain: size;
+    aspect-ratio: 10 / 3;
   }
 
   .hero-title {
-    font-size: clamp(2.5rem, 13cqi, 4rem);
+    font-size: clamp(2.125rem, 11.6cqi, 6rem);
   }
 
   .hero-slogan {
-    margin-top: 0.5rem;
+    font-size: clamp(1.125rem, 4.9cqi, 2.375rem);
+    margin-top: 0.15em;
   }
 
   .hero-description {
-    line-height: 1.5;
+    max-width: 25em;
+    font-size: clamp(0.875rem, 3cqi, 1.5rem);
+    margin-top: 0.55em;
   }
 
   .hero-actions {
-    gap: 0.875rem;
-    margin-top: 1rem;
-  }
-}
-
-@container (width < 27rem) {
-  .hero-actions {
+    align-items: center;
     flex-direction: column;
-    width: min(100%, 18rem);
+    gap: 0.55em;
+    margin-top: 0.85em;
+    font-size: clamp(0.9375rem, 3cqi, 1.625rem);
+  }
+
+  .hero-actions :deep(.magic-button) {
+    padding-inline: min(1.25em, 5cqi);
+  }
+
+  .hero-actions :deep(svg) {
+    width: 1.25em;
+    height: auto;
+  }
+
+  .hero-actions :deep(.magic-button--secondary) {
+    width: min(100%, max(8rem, 38cqi));
+    padding-inline: 0.75em;
   }
 }
 </style>

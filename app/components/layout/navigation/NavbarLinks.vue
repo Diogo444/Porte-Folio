@@ -1,23 +1,10 @@
 <script setup lang="ts">
-import {
-  House,
-  Layers,
-  CodeXml,
-  UserRound,
-  Mail
-} from "lucide-vue-next";
+import { House } from "lucide-vue-next";
+import { sections } from "~/data/navigation";
 
-const links = [
-  { label: "Accueil", to: "/", icon: House },
-  { label: "Projets", to: "/projets", icon: Layers },
-  {
-    label: "Compétences",
-    to: "/competences",
-    icon: CodeXml
-  },
-  { label: "Parcours", to: "/parcours", icon: UserRound },
-  { label: "Contact", to: "/contact", icon: Mail }
-];
+defineEmits<{ navigate: [] }>();
+
+const links = [{ label: "Accueil", to: "/", icon: House }, ...sections];
 </script>
 
 <template>
@@ -27,6 +14,7 @@ const links = [
         <NuxtLink
           :to="link.to"
           class="navbar-link"
+          @click="$emit('navigate')"
           exact-active-class="navbar-link--active"
         >
           <component
@@ -86,19 +74,19 @@ const links = [
   box-shadow: var(--navbar-active-glow);
 }
 
-@container (width < 67rem) {
+@container (width < 69rem) {
   .navbar-links {
+    flex-direction: column;
+    align-items: stretch;
     gap: 0.25rem;
   }
 
   .navbar-link {
-    padding-inline: 0.375rem;
-  }
-}
-
-@container (width < 54rem) {
-  .navbar-link :deep(svg) {
-    display: none;
+    display: flex;
+    justify-content: flex-start;
+    padding-inline: 0.6em;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 

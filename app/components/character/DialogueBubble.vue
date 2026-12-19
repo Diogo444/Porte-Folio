@@ -77,7 +77,7 @@ const gradientId = useId();
 .dialogue-title {
   margin-bottom: 0.25rem;
   font-family: var(--font-display);
-  font-size: 1.625rem;
+  font-size: 1.625em;
   font-style: italic;
   font-weight: 700;
   line-height: 1.2;
@@ -99,14 +99,26 @@ const gradientId = useId();
     padding: 1.125em 1.4em 1.25em;
     font-size: clamp(0.875rem, 1.7dvh, 1.0625rem);
   }
-
-  .dialogue-title {
-    font-size: 1.625em;
-  }
 }
 
-/* La bulle est à côté du personnage lorsque le groupe occupe toute la ligne. */
-@media (40rem <= width < 64rem) and (orientation: landscape) {
+@media (width < 64rem), (orientation: portrait) {
+  .dialogue-bubble {
+    width: min(100%, clamp(14.5em, 34cqi, 16em));
+    max-width: none;
+    padding: 0.95em 1.4em 1.15em;
+    font-size: clamp(0.75rem, 2.1cqi, 1.25rem);
+    line-height: 1.22;
+  }
+
+  .dialogue-frame {
+    height: 116%;
+  }
+
+  .dialogue-title {
+    font-size: 1.45em;
+    margin-bottom: 0.1em;
+  }
+
   .tail-bottom {
     display: none;
   }
