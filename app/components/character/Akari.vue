@@ -5,6 +5,7 @@ import DialogueBubble from "./DialogueBubble.vue";
 <template>
   <aside class="akari" aria-label="Akari, guide du portfolio">
     <DialogueBubble
+      class="akari-dialogue"
       title="Bienvenue !"
       message="Je suis Akari, ta guide dans l’univers de Diogo. Prêt·e à explorer ?"
     />
@@ -25,20 +26,23 @@ import DialogueBubble from "./DialogueBubble.vue";
   container-type: inline-size;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
+  justify-content: flex-end;
   gap: 0.75rem;
-  width: 100%;
-  /* Laisser de la place à la bulle et à la navigation sur les écrans bas. */
-  max-width: clamp(17rem, 72dvh - 14rem, 32rem);
+  width: min(20rem, 77vw);
+  min-height: 0;
+}
+
+.akari-dialogue {
+  flex-shrink: 0;
+  z-index: 1;
 }
 
 .akari-character {
-  width: 118%;
-  max-width: none;
-  height: auto;
-  max-height: max(15rem, 100dvh - 19rem);
+  width: 100%;
+  min-height: 0;
   object-fit: contain;
-  object-position: 25% bottom;
+  object-position: center bottom;
   filter:
     drop-shadow(0 0 12px rgb(224 114 229 / 20%))
     drop-shadow(0 0.375rem 0.375rem rgb(11 10 31 / 55%));
@@ -46,31 +50,33 @@ import DialogueBubble from "./DialogueBubble.vue";
   user-select: none;
 }
 
-@media (width < 75rem) {
+@media (width >= 64rem) and (orientation: landscape) {
   .akari {
-    align-items: center;
-    max-width: 20rem;
+    container-type: size;
+    align-items: flex-end;
+    gap: 0;
+    width: min(100%, 45dvh);
   }
 
+  /* Les ailes dépassent à gauche. Seule l’image rétrécit sous la bulle. */
   .akari-character {
-    width: 100%;
-    max-height: none;
+    width: 125%;
+    max-width: none;
+    max-height: 66dvh;
+    object-position: 25% bottom;
   }
 }
 
-@media (40rem <= width < 75rem) and (orientation: landscape) {
+@media (40rem <= width < 64rem) and (orientation: landscape) {
   .akari {
     flex-direction: row-reverse;
     justify-content: center;
     align-items: flex-start;
-    gap: 0;
-    max-width: none;
+    width: 100%;
   }
 
   .akari-character {
     width: clamp(14rem, 29vw, 21rem);
-    max-height: max(16rem, 100dvh - 31.5rem);
-    object-position: center bottom;
   }
 }
 </style>

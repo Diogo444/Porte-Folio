@@ -86,6 +86,22 @@ const links = [
   box-shadow: var(--navbar-active-glow);
 }
 
+@container (width < 67rem) {
+  .navbar-links {
+    gap: 0.25rem;
+  }
+
+  .navbar-link {
+    padding-inline: 0.375rem;
+  }
+}
+
+@container (width < 54rem) {
+  .navbar-link :deep(svg) {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .navbar-link {
     transition: none;

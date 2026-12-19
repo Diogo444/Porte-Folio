@@ -135,7 +135,7 @@
    ======================================== */
 
 :root {
-  --navbar-height: 4.5rem;
+  --navbar-height: clamp(3.75rem, 7.65dvh, 5rem);
 
   --navbar-background: rgb(21 20 57 / 45%);
   --navbar-border: rgb(197 155 227 / 35%);

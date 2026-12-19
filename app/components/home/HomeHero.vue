@@ -77,8 +77,11 @@ import HomeTechnologies from "./HomeTechnologies.vue";
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 52rem;
-  margin-inline: auto;
+  /* Une échelle commune, limitée par la largeur du bloc et la hauteur de l’écran. */
+  --hero-scale: min(2.4cqi, 2.125dvh);
+
+  container-type: inline-size;
+  width: 100%;
 
   font-family: var(--font-sans);
   text-align: center;
@@ -88,10 +91,10 @@ import HomeTechnologies from "./HomeTechnologies.vue";
 .hero-eyebrow {
   display: flex;
   align-items: center;
-  gap: 0.875rem;
-  margin-bottom: 0.375rem;
+  gap: 0.875em;
+  margin-bottom: clamp(0.125rem, 2dvh - 0.8rem, 0.5rem);
 
-  font-size: 1rem;
+  font-size: clamp(0.8125rem, 0.8 * var(--hero-scale), 1.125rem);
   line-height: 1.5;
   font-weight: 600;
   letter-spacing: 0.25em;
@@ -110,13 +113,18 @@ import HomeTechnologies from "./HomeTechnologies.vue";
 }
 
 .hero-title-container {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   max-width: 100%;
+}
+
+.hero-title-container > * {
+  grid-area: 1 / 1;
 }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: var(--text-display);
+  font-size: clamp(2.5rem, 4.8 * var(--hero-scale), 8rem);
   font-weight: 700;
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-display);
@@ -129,7 +137,6 @@ import HomeTechnologies from "./HomeTechnologies.vue";
 }
 
 .hero-ornament {
-  position: absolute;
   pointer-events: none;
   color: var(--color-purple-50);
   filter: drop-shadow(0 0 5px var(--color-pink-400));
@@ -137,19 +144,19 @@ import HomeTechnologies from "./HomeTechnologies.vue";
 
 .hero-ornament--top {
   width: 26%;
-  top: 1%;
-  right: 15%;
+  place-self: start end;
+  margin-inline-end: 15%;
 }
 
 .hero-ornament--bottom {
   width: 16%;
-  bottom: -3%;
-  left: -2.5%;
+  place-self: end start;
+  translate: -15% 10%;
 }
 
 .hero-slogan {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.25vw, 2.375rem);
+  font-size: clamp(1.5rem, 1.875 * var(--hero-scale), 3rem);
   font-weight: 600;
   font-style: italic;
   line-height: 1.1;
@@ -159,11 +166,15 @@ import HomeTechnologies from "./HomeTechnologies.vue";
     0 0 12px rgb(224 114 229 / 30%);
 }
 
+.hero-description,
+.hero-actions {
+  font-size: clamp(1rem, var(--hero-scale), 1.5rem);
+}
+
 .hero-description {
-  max-width: 38rem;
+  max-width: 31em;
   margin-top: 0.5rem;
 
-  font-size: clamp(var(--text-body), 1.18vw, 1.25rem);
   font-weight: 500;
   line-height: 1.25;
   color: var(--color-text-primary);
@@ -180,53 +191,11 @@ import HomeTechnologies from "./HomeTechnologies.vue";
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.5rem;
-  margin-top: 1.375rem;
+  gap: 1.2em;
+  margin-top: clamp(0.75rem, 6dvh - 1.85rem, 2rem);
 }
 
-@media (max-width: 40rem), (max-height: 36rem) {
-  .hero-actions {
-    gap: 0.875rem;
-    margin-top: 1rem;
-  }
-}
-
-@media (max-width: 27rem) {
-  .hero-actions {
-    flex-direction: column;
-    width: min(100%, 18rem);
-  }
-}
-
-@media (max-width: 1100px) {
-  .home-hero {
-    position: relative;
-    isolation: isolate;
-    max-width: none;
-  }
-
-  /* La lune et les cascades passent derrière le texte sur les écrans étroits. */
-  .home-hero::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: -3rem calc(-1 * var(--layout-padding)) -5rem;
-    background: linear-gradient(
-      transparent,
-      rgb(11 10 31 / 65%) 25% 75%,
-      transparent
-    );
-    pointer-events: none;
-  }
-}
-
-@media (max-height: 36rem) {
-  .home-hero::before {
-    bottom: -2rem;
-  }
-}
-
-@media (max-width: 767px) {
+@container (width < 32rem) {
   .hero-eyebrow {
     gap: 0.375rem;
     font-size: 0.8125rem;
@@ -234,7 +203,7 @@ import HomeTechnologies from "./HomeTechnologies.vue";
   }
 
   .hero-title {
-    font-size: clamp(2.5rem, 12vw, 4rem);
+    font-size: clamp(2.5rem, 13cqi, 4rem);
   }
 
   .hero-slogan {
@@ -242,27 +211,19 @@ import HomeTechnologies from "./HomeTechnologies.vue";
   }
 
   .hero-description {
-    font-size: 1rem;
     line-height: 1.5;
-  }
-}
-
-@media (max-height: 26rem) and (orientation: landscape) {
-  .hero-title {
-    font-size: 2.5rem;
-  }
-
-  .hero-slogan,
-  .hero-description {
-    margin-top: 0.25rem;
-  }
-
-  .hero-description {
-    line-height: 1.25;
   }
 
   .hero-actions {
-    margin-top: 0.625rem;
+    gap: 0.875rem;
+    margin-top: 1rem;
+  }
+}
+
+@container (width < 27rem) {
+  .hero-actions {
+    flex-direction: column;
+    width: min(100%, 18rem);
   }
 }
 </style>

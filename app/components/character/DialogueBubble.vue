@@ -93,8 +93,20 @@ const gradientId = useId();
   display: none;
 }
 
+@media (width >= 64rem) and (orientation: landscape) {
+  .dialogue-bubble {
+    max-width: clamp(14rem, 27dvh, 17rem);
+    padding: 1.125em 1.4em 1.25em;
+    font-size: clamp(0.875rem, 1.7dvh, 1.0625rem);
+  }
+
+  .dialogue-title {
+    font-size: 1.625em;
+  }
+}
+
 /* La bulle est à côté du personnage lorsque le groupe occupe toute la ligne. */
-@container (width > 34rem) {
+@media (40rem <= width < 64rem) and (orientation: landscape) {
   .tail-bottom {
     display: none;
   }

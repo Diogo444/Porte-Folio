@@ -35,8 +35,8 @@
 }
 
 .navbar-brand__logo {
-  width: 4rem;
-  height: 4rem;
+  width: calc(var(--navbar-height) - 0.5rem);
+  height: auto;
   object-fit: contain;
   flex-shrink: 0;
 
@@ -60,6 +60,14 @@
 .navbar-brand__role {
   font-size: 0.875rem;
   color: var(--color-text-secondary);
+}
+
+@media (width > 1100px) {
+  @container (width < 46rem) {
+    .navbar-brand__identity {
+      display: none;
+    }
+  }
 }
 
 @media (max-width: 640px) {

@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="370" viewBox="0 0 400 370" role="img" aria-labelledby="da-cr-title">
+  <title id="da-cr-title">Cristal violet en lévitation dans un anneau lumineux</title>
+  <defs>
+    <radialGradient id="da-cr-aura">
+      <stop stop-color="#f8a5ff" stop-opacity=".48"/>
+      <stop offset=".48" stop-color="#bd64ff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#9f56f7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="da-cr-light">
+      <stop stop-color="#fff"/>
+      <stop offset=".22" stop-color="#fff1ff" stop-opacity=".97"/>
+      <stop offset=".53" stop-color="#ff93fc" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#ff6cf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="da-cr-left" x2="1" y2="1">
+      <stop stop-color="#fff4ff"/><stop offset=".35" stop-color="#bb91ff"/>
+      <stop offset=".72" stop-color="#7540dc"/><stop offset="1" stop-color="#eab9ff"/>
+    </linearGradient>
+    <linearGradient id="da-cr-top" x2=".15" y2="1">
+      <stop stop-color="#fff"/><stop offset=".43" stop-color="#f3c9ff"/>
+      <stop offset=".77" stop-color="#b388ff"/><stop offset="1" stop-color="#e6c6ff"/>
+    </linearGradient>
+    <linearGradient id="da-cr-right" x2=".35" y2="1">
+      <stop stop-color="#fff"/><stop offset=".32" stop-color="#dbabff"/>
+      <stop offset=".63" stop-color="#9765ee"/><stop offset="1" stop-color="#ffb5fd"/>
+    </linearGradient>
+    <linearGradient id="da-cr-deep" x2=".3" y2="1">
+      <stop stop-color="#5636b4"/><stop offset=".34" stop-color="#7c4cdc"/>
+      <stop offset=".7" stop-color="#d47af2"/><stop offset="1" stop-color="#fff5ff"/>
+    </linearGradient>
+    <linearGradient id="da-cr-rose" x2=".1" y2="1">
+      <stop stop-color="#af79ff"/><stop offset=".32" stop-color="#f1bcff"/>
+      <stop offset=".63" stop-color="#ea7cf0"/><stop offset=".97" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="da-cr-core" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".45" stop-color="#efc1ff"/>
+      <stop offset=".77" stop-color="#ffe2ff"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="da-cr-base">
+      <stop stop-color="#a679fa"/><stop offset=".08" stop-color="#543299"/>
+      <stop offset=".2" stop-color="#402568"/><stop offset=".36" stop-color="#8455d4"/>
+      <stop offset=".52" stop-color="#ca81ec"/><stop offset=".63" stop-color="#7746aa"/>
+      <stop offset=".8" stop-color="#35215f"/><stop offset=".95" stop-color="#6849c0"/>
+      <stop offset="1" stop-color="#d3a5ff"/>
+    </linearGradient>
+    <linearGradient id="da-cr-orbit">
+      <stop stop-color="#fff"/><stop offset=".14" stop-color="#ffb4f7"/>
+      <stop offset=".42" stop-color="#ffe6fe"/><stop offset=".54" stop-color="#fff"/>
+      <stop offset=".85" stop-color="#ffb5fb"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <filter id="da-cr-glow" x="-60%" y="-100%" width="220%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="da-cr-soft" x="-60%" y="-100%" width="220%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <path id="da-cr-star" d="M0-8C.7-1.6 1.4-1 6 0 1.4.8.8 1.6 0 8-.8 1.6-1.4.8-6 0-1.4-1-.7-1.6 0-8Z"/>
+    <path id="da-cr-shape" d="M200 25 247 124 200 257 153 124Z"/>
+    <g id="da-cr-circles" fill="none">
+      <ellipse cx="200" cy="313" rx="145" ry="30.45"/>
+      <ellipse cx="200" cy="313" rx="128" ry="26.88"/>
+      <ellipse cx="200" cy="313" rx="100" ry="21"/>
+    </g>
+  </defs>
+
+  <g id="aura">
+    <ellipse cx="200" cy="206" rx="178" ry="155" fill="url(#da-cr-aura)"/>
+    <ellipse cx="200" cy="311" rx="177" ry="57" fill="url(#da-cr-aura)"/>
+    <ellipse cx="200" cy="151" rx="99" ry="148" fill="url(#da-cr-aura)"/>
+  </g>
+
+  <g id="socle" stroke-linejoin="round">
+    <use xlink:href="#da-cr-circles" stroke="#ee71f9" stroke-width="5" filter="url(#da-cr-glow)"/>
+    <use xlink:href="#da-cr-circles" stroke="#c66bff" stroke-width="3" filter="url(#da-cr-soft)"/>
+    <use xlink:href="#da-cr-circles" stroke="url(#da-cr-orbit)" stroke-width="1.25"/>
+    <path d="M142 267 131 303Q200 329 269 303L258 267Z" fill="url(#da-cr-base)" stroke="#d7aaff" stroke-width="1.4"/>
+    <path d="M142 267 131 303Q200 329 269 303L258 267Q200 292 142 267" fill="#26054b" opacity=".18"/>
+    <path d="M162 278 156 311M195 282 194 316M226 280 237 312M252 274 262 305" stroke="#efcbff" stroke-width="1.1" opacity=".8"/>
+    <path d="M134 300Q200 324 266 300" fill="none" stroke="#cd91ff"/>
+    <ellipse cx="200" cy="267" rx="58" ry="16" stroke="#ff78ee" stroke-width="7" filter="url(#da-cr-glow)" fill="#f3a5ff"/>
+    <ellipse cx="200" cy="267" rx="58" ry="16" stroke="#fff1ff" stroke-width="3.2" fill="#9b57d2"/>
+    <ellipse cx="200" cy="267" rx="48" ry="12" stroke="#ffc2fb" stroke-width="1.6" fill="#f385ed"/>
+    <ellipse cx="200" cy="265" rx="71" ry="31" fill="url(#da-cr-light)"/>
+    <ellipse cx="200" cy="267" rx="33" ry="5" fill="#fff" filter="url(#da-cr-soft)"/>
+  </g>
+
+  <g id="anneau-arriere" fill="none">
+    <ellipse cx="200" cy="218" rx="112" ry="24" stroke="#ff64e8" stroke-width="8" filter="url(#da-cr-glow)"/>
+    <ellipse cx="200" cy="218" rx="112" ry="24" stroke="#ffb0fa" stroke-width="4" filter="url(#da-cr-soft)"/>
+    <path d="M88 218A112 24 0 0 1 312 218" stroke="#ffd8ff" stroke-width="1.5"/>
+  </g>
+
+  <g id="cristal" stroke-linejoin="round">
+    <use xlink:href="#da-cr-shape" fill="#e1a3ff" stroke="#d66bff" stroke-width="9" filter="url(#da-cr-glow)"/>
+    <use xlink:href="#da-cr-shape" fill="#ac79ee"/>
+    <g stroke="#fff4ff" stroke-width="1.05">
+      <path d="M200 25 153 124 184 130Z" fill="url(#da-cr-left)"/>
+      <path d="M200 25 184 130 214 116Z" fill="url(#da-cr-top)"/>
+      <path d="M200 25 247 124 214 116Z" fill="url(#da-cr-right)"/>
+      <path d="M153 124 184 130 200 257Z" fill="url(#da-cr-deep)"/>
+      <path d="M214 116 247 124 200 257Z" fill="url(#da-cr-rose)"/>
+      <path d="M184 130 214 116 200 174Z" fill="url(#da-cr-core)"/>
+      <path d="M184 130 200 174 200 257Z" fill="url(#da-cr-right)"/>
+      <path d="M214 116 200 174 200 257Z" fill="url(#da-cr-core)"/>
+    </g>
+    <path d="M153 124 177 88 200 25ZM184 130 196 85 214 116ZM208 78 244 122 217 112ZM184 130 167 149 198 248ZM215 118 226 153 203 237Z" fill="#fff" opacity=".25"/>
+    <path d="M153 124 174 103 184 130ZM200 174 196 152 214 116ZM225 183 218 162 247 124Z" fill="#682ec8" opacity=".33"/>
+    <use xlink:href="#da-cr-shape" fill="none" stroke="#fff5ff" stroke-width="1.65"/>
+    <path d="M200 28 185 128 155 124M246 124 214 116 200 174" fill="none" stroke="#fff" stroke-width="1.2"/>
+    <ellipse cx="200" cy="239" rx="24" ry="48" fill="url(#da-cr-light)"/>
+  </g>
+
+  <g id="anneau-avant" fill="none">
+    <path d="M88 218A112 24 0 0 0 312 218" stroke="#ffccfc" stroke-width="5.5" filter="url(#da-cr-soft)"/>
+    <path d="M88 218A112 24 0 0 0 312 218" stroke="url(#da-cr-orbit)" stroke-width="2.75" stroke-linecap="round"/>
+  </g>
+  <g id="eclats">
+    <g fill="#fff8ff">
+      <use xlink:href="#da-cr-star" transform="translate(200 25) scale(.8)"/>
+      <use xlink:href="#da-cr-star" transform="translate(153 124) scale(.9)"/>
+      <use xlink:href="#da-cr-star" transform="translate(214 116) scale(.7)"/>
+      <use xlink:href="#da-cr-star" transform="translate(247 124) scale(1.05)"/>
+      <use xlink:href="#da-cr-star" x="119" y="249"/>
+      <use xlink:href="#da-cr-star" x="287" y="175"/>
+      <use xlink:href="#da-cr-star" x="160" y="208"/>
+      <use xlink:href="#da-cr-star" x="333" y="266"/>
+      <use xlink:href="#da-cr-star" x="58" y="230"/>
+      <use xlink:href="#da-cr-star" x="308" y="324"/>
+      <use xlink:href="#da-cr-star" transform="translate(246 62) scale(.65)"/>
+    </g>
+    <g fill="#fff3c9">
+      <use xlink:href="#da-cr-star" x="76" y="189"/>
+      <use xlink:href="#da-cr-star" x="265" y="236"/>
+      <use xlink:href="#da-cr-star" x="96" y="290"/>
+    </g>
+    <ellipse cx="207" cy="343" rx="36" ry="18" fill="url(#da-cr-light)"/>
+    <use xlink:href="#da-cr-star" transform="translate(207 343) scale(1.6)" fill="#fff"/>
+    <path d="M113 185h.1M149 161h.1M124 277h.1M255 161h.1M280 257h.1M300 202h.1M237 224h.1M272 282h.1M176 111h.1M204 140h.1M230 132h.1M191 203h.1M183 187h.1M78 256h.1" stroke="#fff4ff" stroke-width="2.3" stroke-linecap="round"/>
+  </g>
+</svg>

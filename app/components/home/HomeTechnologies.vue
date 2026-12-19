@@ -58,16 +58,16 @@ const technologies = [
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.875rem 1.75rem;
-  margin-top: 1.125rem;
+  gap: 0.75rem clamp(1rem, 3.4cqi, 2rem);
+  margin-top: clamp(0.5rem, 3dvh - 1rem, 1.25rem);
   list-style: none;
 }
 
 .technology {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
-  font-size: var(--text-caption);
+  gap: clamp(0.375rem, 1.25cqi, 0.625rem);
+  font-size: clamp(0.875rem, 0.75 * var(--hero-scale, 1.25rem), 1.0625rem);
   font-weight: 500;
   white-space: nowrap;
   color: var(--color-text-primary);
@@ -86,26 +86,10 @@ const technologies = [
   color: var(--color-purple-200);
 }
 
-@media (max-width: 767px) {
-  .home-technologies {
-    gap: 0.875rem 1.25rem;
-  }
-
-  .technology {
-    font-size: 0.875rem;
-  }
-}
-
-@media (max-width: 35rem) {
+@container (width < 32rem) {
   .home-technologies {
     max-width: 22rem;
-  }
-}
-
-@media (max-height: 36rem) {
-  .home-technologies {
-    margin-top: 0.5rem;
-    row-gap: 0.5rem;
+    column-gap: 1.25rem;
   }
 }
 </style>

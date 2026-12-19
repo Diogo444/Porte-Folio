@@ -1,0 +1,77 @@
+<template>
+  <div class="magical-crystal" aria-hidden="true">
+    <div class="crystal-art">
+      <img
+        src="/illustrations/decorations/cristal-magique.svg"
+        alt=""
+        width="400"
+        height="370"
+        decoding="async"
+      />
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.magical-crystal {
+  width: min(52vw, 20rem);
+  pointer-events: none;
+  user-select: none;
+}
+
+.crystal-art {
+  display: grid;
+  isolation: isolate;
+}
+
+.crystal-art > img,
+.crystal-art::before,
+.crystal-art::after {
+  grid-area: 1 / 1;
+}
+
+/* Le centre du socle est à y = 315 dans le viewBox de 370 unités. */
+.crystal-art::before {
+  content: "";
+  justify-self: center;
+  width: 186%;
+  background:
+    radial-gradient(ellipse 21% 3% at 50% 85%, #1b0e47 35%, transparent),
+    radial-gradient(ellipse 31% 7% at 50% 85%, transparent 93%, #c788ff 96%, transparent),
+    radial-gradient(ellipse 40% 8% at 50% 85%, #935af6 18%, #5334a6 56%, transparent),
+    radial-gradient(ellipse 50% 20% at 50% 80%, #844dd4 10%, rgb(65 47 127 / 75%) 45%, transparent);
+}
+
+.crystal-art::after {
+  content: "";
+  align-self: end;
+  height: 24%;
+  translate: 0 50%;
+  background:
+    radial-gradient(ellipse 48% 12% at 50% 18%, #ffb5ff99, transparent),
+    radial-gradient(ellipse 5% 62% at 50% 35%, #ee9affaa, transparent),
+    radial-gradient(ellipse 45% 55% at 50% 30%, #a578ed77, transparent);
+  mix-blend-mode: screen;
+}
+
+.magical-crystal img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (width >= 64rem) and (orientation: landscape) {
+  .magical-crystal {
+    /* La ligne de grille détermine la hauteur disponible pour le cristal. */
+    width: 100%;
+    container-type: size;
+    display: grid;
+    place-items: end center;
+    min-height: 12rem;
+  }
+
+  .crystal-art {
+    width: min(39.5dvh, 31vw, 100cqh * 400 / 370);
+  }
+}
+</style>

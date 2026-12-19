@@ -17,11 +17,7 @@ import NavbarLinks from "./navigation/NavbarLinks.vue";
 
 <style scoped>
 .navbar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-
+  container-type: inline-size;
   z-index: var(--z-navigation);
 
   background: var(--navbar-background);
@@ -46,6 +42,20 @@ import NavbarLinks from "./navigation/NavbarLinks.vue";
 @media (max-width: 1100px) {
   .navbar__desktop {
     display: none;
+  }
+}
+
+@container (width >= 75rem) {
+  .navbar__container {
+    justify-content: center;
+    gap: clamp(2rem, 6vw, 7rem);
+  }
+}
+
+@container (width < 67rem) {
+  .navbar__container {
+    gap: 1rem;
+    padding-inline: 1rem;
   }
 }
 </style>
