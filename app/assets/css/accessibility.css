@@ -11,7 +11,7 @@
   padding: 1rem 1.5rem;
 
   background-color: var(--color-background);
-  color: var(--color-text);
+  color: var(--color-text-primary);
   border: 2px solid var(--color-focus);
   border-radius: 0.5rem;
 
@@ -21,6 +21,7 @@
 .skip-link:focus {
   transform: translateY(0);
 }
+
 ::selection {
   background-color: var(--color-purple-50);
   color: var(--color-night-800);

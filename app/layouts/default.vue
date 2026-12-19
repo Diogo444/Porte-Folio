@@ -1,17 +1,26 @@
 <script setup lang="ts">
 import AppNavbar from "~/components/layout/AppNavbar.vue";
 import AppFooter from "~/components/layout/AppFooter.vue";
+import FantasyBackground from "~/components/scenery/FantasyBackground.vue";
+
+const route = useRoute();
+const main = useTemplateRef("main");
+
+watch(() => route.path, () => {
+  if (!route.hash) main.value?.focus({ preventScroll: true });
+}, { flush: "post" });
 </script>
 
 <template>
   <div class="app-layout">
+    <FantasyBackground />
     <a href="#main-content" class="skip-link">
       Aller au contenu principal
     </a>
 
     <AppNavbar />
 
-    <main id="main-content" tabindex="-1">
+    <main ref="main" id="main-content" tabindex="-1">
       <slot />
     </main>
 

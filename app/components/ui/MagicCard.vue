@@ -18,8 +18,7 @@ const id = useId();
     :to="to"
     class="magic-card"
     :class="`magic-card--${color}`"
-    :aria-labelledby="`${id}-title`"
-    :aria-describedby="`${id}-description`"
+    prefetch-on="interaction"
   >
     <svg
       class="magic-card__shape"
@@ -71,8 +70,8 @@ const id = useId();
 
     <span class="magic-card__content">
       <component :is="icon" class="magic-card__icon" :stroke-width="1.7" aria-hidden="true" />
-      <span :id="`${id}-title`" class="magic-card__title">{{ title }}</span>
-      <span :id="`${id}-description`">{{ description }}</span>
+      <span class="magic-card__title">{{ title }}</span>
+      <span>{{ description }}</span>
       <ArrowRight class="magic-card__arrow" aria-hidden="true" />
     </span>
   </NuxtLink>

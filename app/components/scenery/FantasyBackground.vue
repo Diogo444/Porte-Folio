@@ -6,11 +6,15 @@
     <source
       media="(orientation: portrait), (width < 64rem)"
       srcset="/illustrations/backgrounds/home-mobile.webp"
+      width="941"
+      height="1672"
       type="image/webp"
     />
 
     <img
       src="/illustrations/backgrounds/home-desktop.webp"
+      width="1672"
+      height="941"
       alt=""
       fetchpriority="high"
       loading="eager"
@@ -29,9 +33,6 @@
   grid-template: 100% / 100%;
   overflow: hidden;
   pointer-events: none;
-  /* Le ciel et la terrasse encadrent les cascades, dont la hauteur varie. */
-  border-image: url("/illustrations/backgrounds/home-mobile.webp")
-    500 0 670 fill / min(53vw, 31%) 0 46%;
 }
 
 .fantasy-background img,
@@ -44,6 +45,7 @@
   z-index: -1;
   width: 100%;
   height: 100%;
+  object-fit: cover;
   visibility: hidden;
 }
 
@@ -53,14 +55,17 @@
     radial-gradient(ellipse 26rem 18% at 50% 22%, rgb(11 10 31 / 68%) 48%, transparent);
 }
 
-@media (width >= 64rem) and (orientation: landscape) {
+@media (orientation: portrait), (width < 64rem) {
+  /* Le ciel et la terrasse encadrent les cascades, dont la hauteur varie. */
   .fantasy-background {
-    border-image: none;
+    border-image: url("/illustrations/backgrounds/home-mobile.webp")
+      500 0 670 fill / min(53vw, 31%) 0 46%;
   }
+}
 
+@media (width >= 64rem) and (orientation: landscape) {
   .fantasy-background img {
     visibility: visible;
-    object-fit: cover;
     object-position: 68% top;
   }
 
@@ -75,7 +80,7 @@
     place-self: end center;
     width: 68%;
     height: 20%;
-    background: url("/illustrations/backgrounds/home-mobile.webp") 50% 88% / 110% 580% no-repeat;
+    background: url("/illustrations/backgrounds/home-terrace.webp") center / 110% 100% no-repeat;
     mask-image: radial-gradient(ellipse 48% 75% at 50% 75%, black 50%, transparent);
   }
 }

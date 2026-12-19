@@ -13,6 +13,7 @@ const links = [{ label: "Accueil", to: "/", icon: House }, ...sections];
       <li v-for="link in links" :key="link.to">
         <NuxtLink
           :to="link.to"
+          prefetch-on="interaction"
           class="navbar-link"
           @click="$emit('navigate')"
           exact-active-class="navbar-link--active"

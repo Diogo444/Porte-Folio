@@ -13,9 +13,17 @@ import DialogueBubble from "./DialogueBubble.vue";
     <img
       class="akari-character"
       src="/illustrations/akari/akari-home.webp"
+      srcset="
+        /illustrations/akari/akari-home-320.webp 320w,
+        /illustrations/akari/akari-home-540.webp 540w,
+        /illustrations/akari/akari-home-800.webp 800w,
+        /illustrations/akari/akari-home.webp 1151w
+      "
+      sizes="(min-width: 64rem) and (orientation: landscape) min(31.25vw, 56.25vh), min(37.2vw, 23.1rem)"
       alt=""
       width="1151"
       height="1367"
+      fetchpriority="high"
       decoding="async"
     />
   </aside>

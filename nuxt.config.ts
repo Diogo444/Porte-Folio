@@ -9,11 +9,13 @@ export default defineNuxtConfig({
 
   css: ["~/assets/css/main.css"],
 
+  features: {
+    inlineStyles: true,
+  },
+
   vite: {
     plugins: [tailwindcss()],
   },
-
-  modules: ["@nuxt/scripts"],
 
   // Génération statique
   nitro: {
@@ -83,11 +85,8 @@ export default defineNuxtConfig({
       },
     },
 
-    "/projets/**": {
-      headers: {
-        "Cache-Control":
-          "public, max-age=604800, stale-while-revalidate=86400",
-      },
+    "/_nuxt/builds/latest.json": {
+      headers: { "Cache-Control": "no-cache" },
     },
   },
 
@@ -98,84 +97,18 @@ export default defineNuxtConfig({
         lang: "fr-FR",
       },
 
-      title: "Diogo Andrade – Développeur Front-end",
-
       meta: [
-        {
-          name: "description",
-          content:
-            "Portfolio de Diogo Andrade, développeur front-end spécialisé en Angular, Vue.js, accessibilité numérique, API NestJS/Node et déploiement Docker.",
-        },
-        {
-          name: "robots",
-          content: "index,follow",
-        },
-        {
-          name: "author",
-          content: "Diogo Andrade",
-        },
-        {
-          name: "application-name",
-          content: "Diogo Andrade",
-        },
-        {
-          name: "apple-mobile-web-app-title",
-          content: "Diogo Andrade",
-        },
-        {
-          name: "color-scheme",
-          content: "dark",
-        },
-        {
-          name: "theme-color",
-          content: "#151439",
-        },
-
-        // Open Graph
-        {
-          property: "og:type",
-          content: "website",
-        },
-        {
-          property: "og:site_name",
-          content: "Diogo Andrade",
-        },
-        {
-          property: "og:locale",
-          content: "fr_FR",
-        },
-        {
-          property: "og:image",
-          content:
-            "https://diogo-andrade.org/branding/logo-da.webp",
-        },
-
-        // Twitter
-        {
-          name: "twitter:card",
-          content: "summary",
-        },
-        {
-          name: "twitter:image",
-          content:
-            "https://diogo-andrade.org/branding/logo-da.webp",
-        },
+        { name: "author", content: "Diogo Andrade" },
+        { name: "application-name", content: "Diogo Andrade" },
+        { name: "apple-mobile-web-app-title", content: "Diogo Andrade" },
+        { name: "color-scheme", content: "dark" },
+        { name: "theme-color", content: "#151439" },
       ],
 
       link: [
-        {
-          rel: "manifest",
-          href: "/site.webmanifest",
-        },
-        {
-          rel: "icon",
-          href: "/favicon.ico",
-          sizes: "any",
-        },
-        {
-          rel: "apple-touch-icon",
-          href: "/assets/img/apple-touch-icon.png",
-        },
+        { rel: "manifest", href: "/site.webmanifest" },
+        { rel: "icon", href: "/branding/logo-da.svg", type: "image/svg+xml" },
+        { rel: "apple-touch-icon", href: "/assets/img/apple-touch-icon.png" },
       ],
     },
   },

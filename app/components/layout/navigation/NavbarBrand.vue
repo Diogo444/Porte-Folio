@@ -2,14 +2,15 @@
   <NuxtLink
     to="/"
     class="navbar-brand"
-    aria-label="Diogo Andrade — Accueil"
+    prefetch-on="interaction"
   >
+    <span class="sr-only">Accueil – </span>
     <img
       src="/branding/logo-da.svg"
       alt=""
       class="navbar-brand__logo"
-      width="64"
-      height="64"
+      width="100"
+      height="90"
     />
 
     <div class="navbar-brand__identity">

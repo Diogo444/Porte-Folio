@@ -18,9 +18,4 @@
   button:not(:disabled) {
     cursor: pointer;
   }
-
-  ::selection {
-    background-color: var(--color-lavender);
-    color: var(--color-night);
-  }
 }

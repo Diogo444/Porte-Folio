@@ -2,18 +2,33 @@
 import Akari from "~/components/character/Akari.vue";
 import HomeHero from "~/components/home/HomeHero.vue";
 import HomeMagicNavigation from "~/components/home/HomeMagicNavigation.vue";
-import FantasyBackground from "~/components/scenery/FantasyBackground.vue";
 
-useSeoMeta({
-  title: "Diogo Andrade — Développeur web",
-  description:
-    "Portfolio de Diogo Andrade, développeur web à Besançon."
+const url = useSeo(
+  "Diogo Andrade – Développeur front-end à Besançon",
+  "Découvrez mes projets Angular, Vue.js et TypeScript, mon parcours et mon approche de l’accessibilité numérique. Consultez mon CV ou contactez-moi."
+);
+
+useHead({
+  script: [{
+    type: "application/ld+json",
+    textContent: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      url,
+      mainEntity: {
+        "@type": "Person",
+        name: "Diogo Andrade",
+        jobTitle: "Développeur front-end",
+        url,
+        knowsAbout: ["Angular", "Vue.js", "TypeScript", "Accessibilité numérique"]
+      }
+    })
+  }]
 });
 </script>
 
 <template>
   <div class="home-page">
-    <FantasyBackground />
     <HomeHero class="home-hero-area" />
     <Akari class="home-akari-area" />
     <HomeMagicNavigation class="home-navigation-area" />
