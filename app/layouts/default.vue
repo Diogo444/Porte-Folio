@@ -13,7 +13,7 @@ watch(() => route.path, () => {
 
 <template>
   <div class="app-layout">
-    <FantasyBackground :fixed="route.name === 'projets'" />
+    <FantasyBackground :fixed="route.name === 'projets' || route.name === 'projects-slug'" />
     <a href="#main-content" class="skip-link">
       Aller au contenu principal
     </a>

@@ -1,18 +1,51 @@
 <script setup lang="ts">
 import DialogueBubble from "./DialogueBubble.vue";
 
-defineProps<{ compact?: boolean }>();
+const props = defineProps<{
+  compact?: boolean;
+  standing?: boolean;
+}>();
+
+const image = computed(() => {
+  if (props.standing) {
+    return {
+      src: "/illustrations/akari/akari-debout.webp",
+      srcset: "/illustrations/akari/akari-debout-320.webp 320w, /illustrations/akari/akari-debout-640.webp 640w, /illustrations/akari/akari-debout.webp 1024w",
+      sizes: "(min-width: 64rem) and (orientation: landscape) min(26vw, 29rem), min(30vw, 7rem)",
+      width: 1024,
+      height: 1536
+    };
+  }
+
+  if (props.compact) {
+    return {
+      src: "/illustrations/akari/akari-compact-320.webp",
+      srcset: "/illustrations/akari/akari-compact-256.webp 256w, /illustrations/akari/akari-compact-320.webp 320w, /illustrations/akari/akari-compact-480.webp 480w, /illustrations/akari/akari-home-800.webp 800w",
+      sizes: "(min-width: 64rem) and (orientation: landscape) min(14rem, 21dvh), 9rem",
+      width: 1151,
+      height: 1367
+    };
+  }
+
+  return {
+    src: "/illustrations/akari/akari-home.webp",
+    srcset: "/illustrations/akari/akari-home-320.webp 320w, /illustrations/akari/akari-home-540.webp 540w, /illustrations/akari/akari-home-800.webp 800w, /illustrations/akari/akari-home.webp 1151w",
+    sizes: "(min-width: 64rem) and (orientation: landscape) min(31.25vw, 56.25vh), min(37.2vw, 23.1rem)",
+    width: 1151,
+    height: 1367
+  };
+});
 </script>
 
 <template>
   <aside
     class="akari"
-    :class="{ 'akari--compact': compact }"
-    :aria-hidden="compact || undefined"
+    :class="{ 'akari--compact': compact, 'akari--standing': standing }"
+    :aria-hidden="compact || standing || undefined"
     aria-label="Akari, guide du portfolio"
   >
     <DialogueBubble
-      v-if="!compact"
+      v-if="!compact && !standing"
       class="akari-dialogue"
       title="Bienvenue !"
       message="Je suis Akari, ta guide dans l’univers de Diogo. Prêt·e à explorer ?"
@@ -20,22 +53,8 @@ defineProps<{ compact?: boolean }>();
 
     <img
       class="akari-character"
-      :src="compact ? '/illustrations/akari/akari-compact-320.webp' : '/illustrations/akari/akari-home.webp'"
-      :srcset="compact
-        ? `/illustrations/akari/akari-compact-256.webp 256w,
-           /illustrations/akari/akari-compact-320.webp 320w,
-           /illustrations/akari/akari-compact-480.webp 480w,
-           /illustrations/akari/akari-home-800.webp 800w`
-        : `/illustrations/akari/akari-home-320.webp 320w,
-           /illustrations/akari/akari-home-540.webp 540w,
-           /illustrations/akari/akari-home-800.webp 800w,
-           /illustrations/akari/akari-home.webp 1151w`"
-      :sizes="compact
-        ? '(min-width: 64rem) and (orientation: landscape) min(14rem, 21dvh), 9rem'
-        : '(min-width: 64rem) and (orientation: landscape) min(31.25vw, 56.25vh), min(37.2vw, 23.1rem)'"
+      v-bind="image"
       alt=""
-      width="1151"
-      height="1367"
       fetchpriority="high"
       decoding="async"
     />
@@ -102,7 +121,8 @@ defineProps<{ compact?: boolean }>();
   }
 }
 
-.akari--compact {
+.akari--compact,
+.akari--standing {
   container-type: normal;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -111,7 +131,8 @@ defineProps<{ compact?: boolean }>();
   margin-block-start: 0;
 }
 
-.akari--compact .akari-character {
+.akari--compact .akari-character,
+.akari--standing .akari-character {
   width: min(100%, 9rem);
   max-height: none;
   margin-block-start: 0;
@@ -119,9 +140,17 @@ defineProps<{ compact?: boolean }>();
   justify-self: center;
 }
 
+.akari--standing .akari-character {
+  width: 100%;
+}
+
 @media (width >= 64rem) and (orientation: landscape) {
   .akari--compact .akari-character {
     width: min(100%, 14rem, 21dvh);
+  }
+
+  .akari--standing .akari-character {
+    max-height: 76dvh;
   }
 }
 </style>

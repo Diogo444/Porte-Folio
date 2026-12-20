@@ -1,20 +1,26 @@
+export type ProjectSlug = "ginku" | "miam-dv" | "coursfinder" | "qrela";
+
+export type ProjectImage = {
+  src: string;
+  srcset: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type Project = {
+  slug: ProjectSlug;
   title: string;
   description: string;
   technologies: string[];
-  image: {
-    src: string;
-    srcset: string;
-    alt: string;
-    width: number;
-    height: number;
-  };
+  image: ProjectImage;
   to: string;
   color: "pink" | "blue" | "cyan" | "gold";
 };
 
 export const projects: Project[] = [
   {
+    slug: "ginku",
     title: "Ginku",
     description: "Horaires et itinéraires de transport à Besançon.",
     technologies: ["Vue.js", "Node.js"],
@@ -25,10 +31,11 @@ export const projects: Project[] = [
       width: 640,
       height: 325
     },
-    to: "https://github.com/Diogo444/Ginku",
+    to: "/projects/ginku",
     color: "pink"
   },
   {
+    slug: "miam-dv",
     title: "Miam DV",
     description: "Des menus scolaires accessibles à tous.",
     technologies: ["Angular", "NestJS"],
@@ -39,10 +46,11 @@ export const projects: Project[] = [
       width: 640,
       height: 400
     },
-    to: "https://github.com/Diogo444/Miam-DV",
+    to: "/projects/miam-dv",
     color: "blue"
   },
   {
+    slug: "coursfinder",
     title: "CoursFinder",
     description: "Une expérimentation autour de la recherche dans mes cours.",
     technologies: ["Vue.js", "Elasticsearch"],
@@ -53,10 +61,11 @@ export const projects: Project[] = [
       width: 640,
       height: 312
     },
-    to: "https://github.com/Diogo444/CoursFinder",
+    to: "/projects/coursfinder",
     color: "cyan"
   },
   {
+    slug: "qrela",
     title: "Qrela",
     description: "Des QR codes personnalisables, gratuits et sans inscription.",
     technologies: ["JavaScript", "Tailwind CSS"],
@@ -67,7 +76,7 @@ export const projects: Project[] = [
       width: 640,
       height: 314
     },
-    to: "https://github.com/Diogo444/Qrela",
+    to: "/projects/qrela",
     color: "gold"
   }
 ];

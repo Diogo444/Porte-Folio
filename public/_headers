@@ -15,5 +15,11 @@
 /illustrations/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+/projets/ginku/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/projets/qrela/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
 /branding/*
   Cache-Control: public, max-age=86400

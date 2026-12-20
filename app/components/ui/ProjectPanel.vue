@@ -5,6 +5,7 @@ withDefaults(defineProps<{
   color: Project["color"];
   as?: "div" | "article" | "header" | "section";
   stars?: boolean;
+  deep?: boolean;
 }>(), {
   as: "div",
   stars: true
@@ -12,7 +13,7 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-  <component :is="as" class="project-panel" :class="`project-panel--${color}`">
+  <component :is="as" class="project-panel" :class="[`project-panel--${color}`, { 'project-panel--deep': deep }]">
     <div class="project-panel__frame" aria-hidden="true" />
     <span v-if="stars" class="project-panel__star project-panel__star--top" aria-hidden="true">✦</span>
     <span v-if="stars" class="project-panel__star project-panel__star--bottom" aria-hidden="true">✦</span>
@@ -28,10 +29,15 @@ withDefaults(defineProps<{
   display: grid;
   min-width: 0;
   color: var(--color-moonlight);
+  --panel-fill: var(--glass);
   --magic-button-primary-border: var(--accent);
   --magic-button-primary-gradient: linear-gradient(110deg, var(--button-color), var(--glass), var(--button-color));
   --magic-button-primary-shadow: inset 0 0 10px var(--light), 0 0 10px var(--light);
   --magic-button-hover-filter: brightness(1.15);
+}
+
+.project-panel--deep {
+  --panel-fill: color-mix(in srgb, var(--glass) 58%, var(--color-night-950));
 }
 
 .project-panel--pink {
@@ -93,7 +99,7 @@ withDefaults(defineProps<{
   inset: 2px;
   background:
     radial-gradient(ellipse at 50% 50%, transparent 45%, color-mix(in srgb, var(--light) 24%, transparent)),
-    linear-gradient(140deg, var(--glass), color-mix(in srgb, var(--glass) 55%, var(--color-night-950)));
+    linear-gradient(140deg, var(--panel-fill), color-mix(in srgb, var(--panel-fill) 55%, var(--color-night-950)));
   box-shadow: inset 0 0 20px color-mix(in srgb, var(--light) 55%, transparent);
 }
 

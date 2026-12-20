@@ -31,7 +31,7 @@ useHead({
             "@type": "CreativeWork",
             name: project.title,
             description: project.description,
-            url: project.to
+            url: new URL(project.to, url).href
           }
         }))
       }
@@ -60,7 +60,7 @@ useHead({
     </section>
 
     <ul class="projects-grid" role="list">
-      <li v-for="(project, index) in projects" :key="project.title">
+      <li v-for="(project, index) in projects" :key="project.slug">
         <ProjectCard :project="project" :eager="index === 0" />
       </li>
     </ul>

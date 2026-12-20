@@ -79,6 +79,18 @@ export default defineNuxtConfig({
       },
     },
 
+    "/projets/ginku/**": {
+      headers: {
+        "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400",
+      },
+    },
+
+    "/projets/qrela/**": {
+      headers: {
+        "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400",
+      },
+    },
+
     "/branding/**": {
       headers: {
         "Cache-Control": "public, max-age=86400",

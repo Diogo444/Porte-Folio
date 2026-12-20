@@ -33,6 +33,7 @@ const previewSizes = "(min-width: 90rem) 21rem, (min-width: 65rem) 22vw, (min-wi
         <MagicButton
           class="project-card__action"
           :to="project.to"
+          internal
           :aria-label="`Découvrir le projet ${project.title}`"
         >
           <span>Découvrir le projet</span>
