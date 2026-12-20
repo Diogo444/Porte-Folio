@@ -65,23 +65,23 @@ defineProps<{ compact?: boolean }>();
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-reduce-motion="true"]) .crystal-art :deep(#cristal) {
-    animation: crystal-float 5s ease-in-out infinite;
+  .crystal-art :deep(#cristal) {
+    animation: crystal-float 5s ease-in-out;
   }
 
-  html:not([data-reduce-motion="true"]) .crystal-art :deep(#aura) {
-    animation: crystal-aura 5s ease-in-out infinite;
+  .crystal-art :deep(#aura) {
+    animation: crystal-aura 5s ease-in-out;
   }
 
-  html:not([data-reduce-motion="true"]) .crystal-art :deep(.orbit-light) {
+  .crystal-art :deep(.orbit-light) {
     display: inline;
     filter: drop-shadow(0 0 3px #fff4ff);
-    animation: crystal-orbit 12s linear infinite;
+    animation: crystal-orbit 5s linear;
   }
 
   /* Le second demi-tour passe devant les facettes. */
-  html:not([data-reduce-motion="true"]) .crystal-art :deep(.orbit-light-front) {
-    animation-delay: -6s;
+  .crystal-art :deep(.orbit-light-front) {
+    animation-delay: -2.5s;
   }
 }
 
@@ -140,18 +140,6 @@ defineProps<{ compact?: boolean }>();
 
   .magical-crystal--compact .crystal-art::before {
     width: 270%;
-  }
-}
-
-/* La version compacte termine son animation après cinq secondes. */
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-reduce-motion="true"]) .magical-crystal--compact .crystal-art :deep(:is(#cristal, #aura, .orbit-light)) {
-    animation-duration: 5s;
-    animation-iteration-count: 1;
-  }
-
-  html:not([data-reduce-motion="true"]) .magical-crystal--compact .crystal-art :deep(.orbit-light-front) {
-    animation-delay: -2.5s;
   }
 }
 </style>

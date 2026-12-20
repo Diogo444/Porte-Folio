@@ -42,13 +42,4 @@ main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
-
-main:has(.home-page) + .app-footer {
-  padding: 0.5rem;
-  border: 0;
-  background: linear-gradient(transparent, rgb(11 10 31 / 65%));
-  color: var(--color-moonlight);
-  text-shadow: 0 1px 4px var(--color-night-950);
-  font-size: 0.8125rem;
-}
 </style>
