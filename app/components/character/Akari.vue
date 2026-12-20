@@ -20,13 +20,16 @@ defineProps<{ compact?: boolean }>();
 
     <img
       class="akari-character"
-      src="/illustrations/akari/akari-home.webp"
-      srcset="
-        /illustrations/akari/akari-home-320.webp 320w,
-        /illustrations/akari/akari-home-540.webp 540w,
-        /illustrations/akari/akari-home-800.webp 800w,
-        /illustrations/akari/akari-home.webp 1151w
-      "
+      :src="compact ? '/illustrations/akari/akari-compact-320.webp' : '/illustrations/akari/akari-home.webp'"
+      :srcset="compact
+        ? `/illustrations/akari/akari-compact-256.webp 256w,
+           /illustrations/akari/akari-compact-320.webp 320w,
+           /illustrations/akari/akari-compact-480.webp 480w,
+           /illustrations/akari/akari-home-800.webp 800w`
+        : `/illustrations/akari/akari-home-320.webp 320w,
+           /illustrations/akari/akari-home-540.webp 540w,
+           /illustrations/akari/akari-home-800.webp 800w,
+           /illustrations/akari/akari-home.webp 1151w`"
       :sizes="compact
         ? '(min-width: 64rem) and (orientation: landscape) min(14rem, 21dvh), 9rem'
         : '(min-width: 64rem) and (orientation: landscape) min(31.25vw, 56.25vh), min(37.2vw, 23.1rem)'"

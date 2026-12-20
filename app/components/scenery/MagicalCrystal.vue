@@ -120,12 +120,12 @@ defineProps<{ compact?: boolean }>();
 }
 
 .magical-crystal--compact .crystal-art {
-  width: min(8.5rem, 56%);
-  translate: none;
+  width: min(10.5rem, 90%);
+  translate: 0 12%;
 }
 
 .magical-crystal--compact .crystal-art::before {
-  width: 170%;
+  width: 118%;
   background:
     radial-gradient(ellipse 42% 13% at 50% 77%, transparent 92%, #fff0ef 95%, #ffb6f5 98%, transparent),
     radial-gradient(ellipse 48% 18% at 50% 77%, rgb(224 114 229 / 35%), transparent);
@@ -135,10 +135,23 @@ defineProps<{ compact?: boolean }>();
 @media (width >= 64rem) and (orientation: landscape) {
   .magical-crystal--compact .crystal-art {
     width: min(8rem, 14dvh);
+    translate: none;
   }
 
   .magical-crystal--compact .crystal-art::before {
     width: 270%;
+  }
+}
+
+/* La version compacte termine son animation après cinq secondes. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduce-motion="true"]) .magical-crystal--compact .crystal-art :deep(:is(#cristal, #aura, .orbit-light)) {
+    animation-duration: 5s;
+    animation-iteration-count: 1;
+  }
+
+  html:not([data-reduce-motion="true"]) .magical-crystal--compact .crystal-art :deep(.orbit-light-front) {
+    animation-delay: -2.5s;
   }
 }
 </style>

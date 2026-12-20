@@ -4,6 +4,7 @@ export type Project = {
   technologies: string[];
   image: {
     src: string;
+    srcset: string;
     alt: string;
     width: number;
     height: number;
@@ -18,10 +19,11 @@ export const projects: Project[] = [
     description: "Horaires et itinéraires de transport à Besançon.",
     technologies: ["Vue.js", "Node.js"],
     image: {
-      src: "/assets/img/project-ginku.webp",
+      src: "/assets/img/previews/ginku-640.webp",
+      srcset: "/assets/img/previews/ginku-480.webp 480w, /assets/img/previews/ginku-640.webp 640w, /assets/img/previews/ginku-960.webp 960w",
       alt: "Horaires des prochains passages à l’arrêt UFR Santé dans Ginku",
-      width: 1918,
-      height: 975
+      width: 640,
+      height: 325
     },
     to: "https://github.com/Diogo444/Ginku",
     color: "pink"
@@ -31,10 +33,11 @@ export const projects: Project[] = [
     description: "Des menus scolaires accessibles à tous.",
     technologies: ["Angular", "NestJS"],
     image: {
-      src: "/assets/img/project-miam-dv.webp",
+      src: "/assets/img/previews/miam-dv-640.webp",
+      srcset: "/assets/img/previews/miam-dv-480.webp 480w, /assets/img/previews/miam-dv-640.webp 640w, /assets/img/previews/miam-dv-960.webp 960w",
       alt: "Page de Miam DV présentant les menus de la semaine",
-      width: 1375,
-      height: 1600
+      width: 640,
+      height: 400
     },
     to: "https://github.com/Diogo444/Miam-DV",
     color: "blue"
@@ -44,10 +47,11 @@ export const projects: Project[] = [
     description: "Une expérimentation autour de la recherche dans mes cours.",
     technologies: ["Vue.js", "Elasticsearch"],
     image: {
-      src: "/assets/img/project-coursfinder.png",
+      src: "/assets/img/previews/coursfinder-640.webp",
+      srcset: "/assets/img/previews/coursfinder-480.webp 480w, /assets/img/previews/coursfinder-640.webp 640w, /assets/img/previews/coursfinder-960.webp 960w",
       alt: "Résultats de recherche dans les documents de cours avec CoursFinder",
-      width: 1919,
-      height: 937
+      width: 640,
+      height: 312
     },
     to: "https://github.com/Diogo444/CoursFinder",
     color: "cyan"
@@ -57,10 +61,11 @@ export const projects: Project[] = [
     description: "Des QR codes personnalisables, gratuits et sans inscription.",
     technologies: ["JavaScript", "Tailwind CSS"],
     image: {
-      src: "/assets/img/project-qrela.webp",
+      src: "/assets/img/previews/qrela-640.webp",
+      srcset: "/assets/img/previews/qrela-480.webp 480w, /assets/img/previews/qrela-640.webp 640w, /assets/img/previews/qrela-960.webp 960w",
       alt: "Interface de personnalisation de QR code et aperçu en temps réel dans Qrela",
-      width: 1909,
-      height: 938
+      width: 640,
+      height: 314
     },
     to: "https://github.com/Diogo444/Qrela",
     color: "gold"

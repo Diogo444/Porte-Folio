@@ -3,7 +3,12 @@ import { ArrowRight } from "lucide-vue-next";
 import MagicButton from "~/components/ui/MagicButton.vue";
 import type { Project } from "~/data/projects";
 
-defineProps<{ project: Project }>();
+defineProps<{
+  project: Project;
+  eager?: boolean;
+}>();
+
+const previewSizes = "(min-width: 90rem) 21rem, (min-width: 65rem) 22vw, (min-width: 32rem) calc(47vw - 2rem), calc(100vw - 5rem)";
 </script>
 
 <template>
@@ -13,11 +18,13 @@ defineProps<{ project: Project }>();
     <span class="project-card__star project-card__star--bottom" aria-hidden="true">✦</span>
 
     <div class="project-card__content">
-      <div
-        class="project-card__preview"
-        :class="{ 'project-card__preview--portrait': project.image.height > project.image.width }"
-      >
-        <img v-bind="project.image" decoding="async" />
+      <div class="project-card__preview">
+        <img
+          v-bind="project.image"
+          :loading="eager ? 'eager' : 'lazy'"
+          :sizes="eager ? previewSizes : `auto, ${previewSizes}`"
+          decoding="async"
+        />
       </div>
 
       <div class="project-card__details">
@@ -31,7 +38,7 @@ defineProps<{ project: Project }>();
           :to="project.to"
           :aria-label="`Découvrir le projet ${project.title}`"
         >
-          Découvrir le projet
+          <span>Découvrir le projet</span>
           <ArrowRight :size="19" aria-hidden="true" />
         </MagicButton>
       </div>
@@ -156,11 +163,6 @@ defineProps<{ project: Project }>();
   object-fit: contain;
 }
 
-.project-card__preview--portrait img {
-  object-fit: cover;
-  object-position: center 35%;
-}
-
 .project-card__details {
   display: grid;
   justify-items: start;
@@ -196,6 +198,11 @@ defineProps<{ project: Project }>();
 .project-card .project-card__action:is(:hover, :focus-visible) {
   border-color: white;
   filter: brightness(1.15);
+}
+
+.project-card__action span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 @container (width >= 30rem) {

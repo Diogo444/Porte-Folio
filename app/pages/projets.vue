@@ -4,10 +4,40 @@ import MagicalCrystal from "~/components/scenery/MagicalCrystal.vue";
 import ProjectCard from "~/components/ui/ProjectCard.vue";
 import { projects } from "~/data/projects";
 
-useSeo(
+const description =
+  "Découvrez Ginku pour les transports à Besançon, Miam DV pour les menus accessibles, CoursFinder pour la recherche de cours et Qrela pour créer des QR codes.";
+
+const url = useSeo(
   "Projets web et Android – Diogo Andrade",
-  "Découvrez mes projets personnels : Ginku, Miam DV, CoursFinder et Qrela."
+  description
 );
+
+useHead({
+  script: [{
+    type: "application/ld+json",
+    textContent: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Mes projets – Diogo Andrade",
+      description,
+      url,
+      inLanguage: "fr-FR",
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: projects.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "CreativeWork",
+            name: project.title,
+            description: project.description,
+            url: project.to
+          }
+        }))
+      }
+    })
+  }]
+});
 </script>
 
 <template>
@@ -16,7 +46,7 @@ useSeo(
       <div class="projects-heading">
         <h1 id="projects-title" class="projects-title">
           <span class="projects-title__star" aria-hidden="true">✦</span>
-          Mes projets
+          <span class="projects-title__text">Mes projets</span>
           <span class="projects-title__star" aria-hidden="true">✦</span>
         </h1>
 
@@ -29,13 +59,11 @@ useSeo(
       <MagicalCrystal compact class="projects-crystal" />
     </section>
 
-    <div class="projects-grid">
-      <ProjectCard
-        v-for="project in projects"
-        :key="project.title"
-        :project="project"
-      />
-    </div>
+    <ul class="projects-grid" role="list">
+      <li v-for="(project, index) in projects" :key="project.title">
+        <ProjectCard :project="project" :eager="index === 0" />
+      </li>
+    </ul>
   </div>
 </template>
 
@@ -62,8 +90,27 @@ useSeo(
 }
 
 .projects-heading {
+  --heading-fade-inline: 0.75rem;
+  --heading-fade-block: 1.75rem;
   grid-area: heading;
+  position: relative;
+  isolation: isolate;
   min-width: 0;
+}
+
+/* Préserver le contraste du titre devant les zones lumineuses du décor fixe. */
+.projects-heading::before {
+  position: absolute;
+  inset: calc(-1 * var(--heading-fade-block)) calc(-1 * var(--heading-fade-inline));
+  z-index: -1;
+  content: "";
+  border-radius: 0.75rem;
+  background: rgb(11 10 31 / 64%);
+  mask-image:
+    linear-gradient(90deg, transparent, black var(--heading-fade-inline), black calc(100% - var(--heading-fade-inline)), transparent),
+    linear-gradient(transparent, black var(--heading-fade-block), black calc(100% - var(--heading-fade-block)), transparent);
+  mask-composite: intersect;
+  pointer-events: none;
 }
 
 .projects-title {
@@ -91,6 +138,11 @@ useSeo(
   color: var(--color-gold-50);
 }
 
+.projects-title__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .projects-description {
   margin-top: 0.5rem;
   font-family: var(--font-display);
@@ -110,12 +162,18 @@ useSeo(
 
 .projects-crystal {
   grid-area: crystal;
+  align-self: end;
 }
 
 .projects-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(1rem, 1.6vw, 1.5rem);
+}
+
+.projects-grid > li {
+  display: grid;
+  min-width: 0;
 }
 
 @media (width >= 54rem) {
@@ -130,6 +188,15 @@ useSeo(
       "akari heading ."
       "akari crystal .";
     grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
+  }
+
+  .projects-heading {
+    --heading-fade-inline: clamp(2rem, 4vw, 4rem);
+    --heading-fade-block: 2.5rem;
+  }
+
+  .projects-crystal {
+    align-self: center;
   }
 }
 </style>
