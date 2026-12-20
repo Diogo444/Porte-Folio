@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import { NuxtLink } from "#components";
+
 withDefaults(defineProps<{
   variant?: "primary" | "secondary";
   to?: string;
+  internal?: boolean;
 }>(), {
   variant: "primary"
 });
@@ -9,8 +12,10 @@ withDefaults(defineProps<{
 
 <template>
   <component
-    :is="to ? 'a' : 'button'"
-    :href="to"
+    :is="to ? (internal ? NuxtLink : 'a') : 'button'"
+    :to="to && internal ? to : undefined"
+    :href="to && !internal ? to : undefined"
+    :prefetch-on="to && internal ? 'interaction' : undefined"
     :type="to ? undefined : 'button'"
     class="magic-button"
     :class="`magic-button--${variant}`"
@@ -48,16 +53,17 @@ withDefaults(defineProps<{
 .magic-button--primary {
   font-size: inherit;
   font-weight: 650;
-  border-color: var(--color-pink-50);
+  border-color: var(--magic-button-primary-border, var(--color-pink-50));
   --reflection: linear-gradient(90deg, transparent, white, transparent);
   background:
     var(--reflection) center top / 58% 2px no-repeat,
     var(--reflection) center bottom / 58% 2px no-repeat,
-    linear-gradient(110deg, #ed78e9, #8334b1 34%, #56319d 80%, #864ab5);
-  box-shadow:
+    var(--magic-button-primary-gradient, linear-gradient(110deg, #ed78e9, #8334b1 34%, #56319d 80%, #864ab5));
+  box-shadow: var(--magic-button-primary-shadow,
     inset 0 0 12px rgb(252 226 252 / 55%),
     0 0 10px rgb(224 114 229 / 70%),
-    0 0 24px rgb(170 69 179 / 48%);
+    0 0 24px rgb(170 69 179 / 48%)
+  );
 }
 
 .magic-button--secondary {
@@ -74,7 +80,7 @@ withDefaults(defineProps<{
 
 .magic-button:is(:hover, :focus-visible) {
   border-color: white;
-  filter: brightness(1.12) drop-shadow(0 0 6px var(--color-purple-400));
+  filter: var(--magic-button-hover-filter, brightness(1.12) drop-shadow(0 0 6px var(--color-purple-400)));
 }
 
 @media (prefers-reduced-motion: no-preference) {
