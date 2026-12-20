@@ -1,10 +1,18 @@
 <script setup lang="ts">
 import DialogueBubble from "./DialogueBubble.vue";
+
+defineProps<{ compact?: boolean }>();
 </script>
 
 <template>
-  <aside class="akari" aria-label="Akari, guide du portfolio">
+  <aside
+    class="akari"
+    :class="{ 'akari--compact': compact }"
+    :aria-hidden="compact || undefined"
+    aria-label="Akari, guide du portfolio"
+  >
     <DialogueBubble
+      v-if="!compact"
       class="akari-dialogue"
       title="Bienvenue !"
       message="Je suis Akari, ta guide dans l’univers de Diogo. Prêt·e à explorer ?"
@@ -19,7 +27,9 @@ import DialogueBubble from "./DialogueBubble.vue";
         /illustrations/akari/akari-home-800.webp 800w,
         /illustrations/akari/akari-home.webp 1151w
       "
-      sizes="(min-width: 64rem) and (orientation: landscape) min(31.25vw, 56.25vh), min(37.2vw, 23.1rem)"
+      :sizes="compact
+        ? '(min-width: 64rem) and (orientation: landscape) min(14rem, 21dvh), 9rem'
+        : '(min-width: 64rem) and (orientation: landscape) min(31.25vw, 56.25vh), min(37.2vw, 23.1rem)'"
       alt=""
       width="1151"
       height="1367"
@@ -86,6 +96,29 @@ import DialogueBubble from "./DialogueBubble.vue";
     width: 125%;
     max-height: 66dvh;
     object-position: 25% bottom;
+  }
+}
+
+.akari--compact {
+  container-type: normal;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: end center;
+  width: 100%;
+  margin-block-start: 0;
+}
+
+.akari--compact .akari-character {
+  width: min(100%, 9rem);
+  max-height: none;
+  margin-block-start: 0;
+  object-position: center bottom;
+  justify-self: center;
+}
+
+@media (width >= 64rem) and (orientation: landscape) {
+  .akari--compact .akari-character {
+    width: min(100%, 14rem, 21dvh);
   }
 }
 </style>

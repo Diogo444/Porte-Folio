@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import crystalSvg from "~/assets/illustrations/cristal-magique.svg?raw";
+
+defineProps<{ compact?: boolean }>();
 </script>
 
 <template>
-  <div class="magical-crystal" aria-hidden="true">
+  <div class="magical-crystal" :class="{ 'magical-crystal--compact': compact }" aria-hidden="true">
     <div class="crystal-art" v-html="crystalSvg" />
   </div>
 </template>
@@ -104,6 +106,39 @@ import crystalSvg from "~/assets/illustrations/cristal-magique.svg?raw";
 
   .crystal-art {
     width: min(39.5dvh, 31vw, 100cqh * 400 / 370);
+  }
+}
+
+.magical-crystal--compact {
+  container-type: normal;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+  margin-block: 0;
+}
+
+.magical-crystal--compact .crystal-art {
+  width: min(8.5rem, 56%);
+  translate: none;
+}
+
+.magical-crystal--compact .crystal-art::before {
+  width: 170%;
+  background:
+    radial-gradient(ellipse 42% 13% at 50% 77%, transparent 92%, #fff0ef 95%, #ffb6f5 98%, transparent),
+    radial-gradient(ellipse 48% 18% at 50% 77%, rgb(224 114 229 / 35%), transparent);
+  filter: drop-shadow(0 0 6px var(--color-pink-400));
+}
+
+@media (width >= 64rem) and (orientation: landscape) {
+  .magical-crystal--compact .crystal-art {
+    width: min(8rem, 14dvh);
+  }
+
+  .magical-crystal--compact .crystal-art::before {
+    width: 270%;
   }
 }
 </style>

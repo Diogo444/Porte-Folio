@@ -1,6 +1,11 @@
+<script setup lang="ts">
+defineProps<{ fixed?: boolean }>();
+</script>
+
 <template>
   <picture
     class="fantasy-background"
+    :class="{ 'fantasy-background--fixed': fixed }"
     aria-hidden="true"
   >
     <source
@@ -96,5 +101,25 @@
   .fantasy-background img {
     visibility: hidden;
   }
+}
+
+/* Le décor des pages longues suit le viewport sans étirer les illustrations. */
+.fantasy-background--fixed {
+  position: fixed;
+  height: 100dvh;
+  border-image: none;
+}
+
+.fantasy-background--fixed img {
+  visibility: visible;
+  object-position: center top;
+}
+
+.fantasy-background--fixed::before {
+  background: radial-gradient(ellipse at 50% 30%, rgb(11 10 31 / 55%), transparent 75%);
+}
+
+.fantasy-background--fixed::after {
+  content: none;
 }
 </style>

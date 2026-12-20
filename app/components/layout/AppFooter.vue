@@ -18,7 +18,7 @@ useHead(() => ({
       © {{ new Date().getFullYear() }} Diogo Andrade
     </p>
     <button
-      v-if="route.path === '/'"
+      v-if="route.name === 'index' || route.name === 'projets'"
       type="button"
       class="crystal-toggle"
       :title="motionLabel"
