@@ -40,6 +40,7 @@ function rotateGems(event: Event) {
 
 <style scoped>
 .timeline-scroll {
+  container-type: inline-size;
   min-width: 0;
   max-height: 72svh;
   overflow-y: auto;
@@ -195,7 +196,21 @@ h2 {
   }
 }
 
-@media (width < 20rem) {
+/* Avec un texte très agrandi, réserver la largeur disponible au contenu. */
+@container (width < 17rem) {
+  .timeline {
+    --panel-cut: 0.6rem;
+    padding-inline: 0.25rem;
+  }
+
+  .experience {
+    padding: 0.75em 6cqi;
+  }
+
+  h2, .experience__heading p {
+    font-size: 1.125em;
+  }
+
   .timeline::before, li::before, .gem {
     display: none;
   }
