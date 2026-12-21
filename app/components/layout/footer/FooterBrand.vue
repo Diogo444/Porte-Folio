@@ -99,7 +99,7 @@ import { siteIdentity } from "~/data/legal";
 }
 
 .footer-brand__tagline {
-  max-width: 26ch;
+  max-width: 36ch;
   font-family: var(--font-display);
   font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
   font-style: italic;

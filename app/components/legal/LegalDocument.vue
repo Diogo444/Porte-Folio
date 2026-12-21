@@ -92,7 +92,7 @@ defineProps<{
 }
 
 .legal-page__updated {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: 0.9375rem;
 }
 

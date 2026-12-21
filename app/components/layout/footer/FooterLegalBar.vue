@@ -53,7 +53,7 @@ function scrollToTop() {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1.5rem;
+  gap: 0.625rem 1rem;
   padding-top: 1.125rem;
   border-top: 1px solid rgb(197 155 227 / 22%);
   font-size: 0.875rem;
@@ -115,6 +115,12 @@ function scrollToTop() {
   border-color: var(--color-purple-50);
   background: rgb(95 47 128 / 40%);
   transform: translateY(-1px);
+}
+
+@container (width >= 46rem) {
+  .footer-legal__top {
+    margin-inline-start: auto;
+  }
 }
 
 @container (width < 46rem) {
