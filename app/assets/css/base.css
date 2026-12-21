@@ -1,0 +1,21 @@
+@layer base {
+  html {
+    min-height: 100%;
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+  }
+
+  #__nuxt {
+    min-height: 100dvh;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}

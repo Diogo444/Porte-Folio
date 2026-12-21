@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@import "@fontsource-variable/cormorant-garamond";
+@import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+@import "@fontsource-variable/nunito-sans";
+
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./typography.css";
+@import "./animations.css";
+@import "./accessibility.css";

@@ -1,144 +1,203 @@
 <script setup lang="ts">
-import { site, socialLinks } from '~/data/portfolio'
-import BaseButton from '../components/ui/BaseButton.vue'
+import ContactPanel from "~/components/contact/ContactPanel.vue";
+import PageHeading from "~/components/layout/PageHeading.vue";
+import { email, profiles } from "~/data/contact";
 
-usePageSeo({
-  title: 'Contact — opportunité front-end Angular',
-  description:
-    'Contactez Diogo Andrade pour une opportunité de développeur front-end Angular, un échange sur l’accessibilité web ou l’un de ses projets.',
-  path: '/contact',
-})
+const title = "Contacter Diogo Andrade – Développeur front-end";
+const description =
+  "Un projet web ou une opportunité ? Contactez Diogo Andrade, développeur front-end à Besançon, par e-mail ou retrouvez-le sur LinkedIn et GitHub.";
+const url = useSeo(title, description);
 
-useJsonLd('contact-page-structured-data', [
-  createBreadcrumbJsonLd([
-    { name: 'Accueil', path: '/' },
-    { name: 'Contact', path: '/contact' },
-  ]),
-  {
-    '@context': 'https://schema.org',
-    '@type': 'ContactPage',
-    '@id': absoluteSiteUrl('/contact#contact-page'),
-    url: absoluteSiteUrl('/contact'),
-    name: 'Contact Diogo Andrade',
-    description: 'Page de contact pour une opportunité front-end Angular ou un échange sur l’accessibilité et les projets présentés.',
-    mainEntity: {
-      '@id': absoluteSiteUrl('/#person'),
-    },
-  },
-])
+useHead({
+  script: [{
+    key: "contact-structured-data",
+    type: "application/ld+json",
+    textContent: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      name: title,
+      description,
+      url,
+      inLanguage: "fr-FR",
+      mainEntity: {
+        "@type": "Person",
+        name: "Diogo Andrade",
+        jobTitle: "Développeur front-end",
+        url: new URL("/", url).href,
+        email,
+        sameAs: Object.values(profiles)
+      }
+    })
+  }]
+});
 </script>
 
 <template>
-  <main class="page-main">
-    <section class="page-hero page-hero--center">
-      <div class="container">
-        <h1>Contactez-moi</h1>
-        <p>
-          Une opportunité professionnelle, une question sur mon parcours ou sur l’un de mes projets ?
-          Je suis ouvert à la discussion et je réponds généralement sous 24 à 48 heures ouvrées.
-        </p>
-      </div>
-    </section>
-
-    <article class="article-container">
-      <div class="article-content">
-        <section>
-          <h2>Comment me joindre</h2>
-          <p>
-            Plusieurs options s'offrent à vous pour me contacter. Que vous préfériez l'email classique
-            ou les réseaux professionnels, choisissez le canal qui vous convient le mieux.
-          </p>
-
-          <div class="contact-card-grid">
-            <a class="contact-card" :href="`mailto:${site.email}`">
-              <div class="contact-card__icon contact-card__icon--primary">
-                <span class="material-symbols-outlined" aria-hidden="true">mail</span>
-              </div>
-              <h3>Email</h3>
-              <p>Pour les opportunités professionnelles et les demandes détaillées</p>
-              <strong>{{ site.email }}</strong>
-            </a>
-
-            <a
-              v-for="social in socialLinks.filter((item) => item.icon !== 'mail')"
-              :key="social.href"
-              class="contact-card"
-              :href="social.href"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div
-                class="contact-card__icon"
-                :class="social.icon === 'linkedin' ? 'contact-card__icon--linkedin' : 'contact-card__icon--github'"
-              >
-                <span v-if="social.icon === 'linkedin'">in</span>
-                <span v-else class="material-symbols-outlined" aria-hidden="true">code</span>
-              </div>
-              <h3>{{ social.label }}</h3>
-              <p>
-                {{ social.icon === 'linkedin'
-                  ? 'Pour les opportunités professionnelles et mon réseau'
-                  : 'Pour consulter mes projets et leur code source'
-                }}
-              </p>
-              <strong>{{ social.icon === 'linkedin' ? 'Diogo Andrade' : '@Diogo444' }}</strong>
-            </a>
-          </div>
-        </section>
-
-        <section>
-          <h2>À quoi s'attendre</h2>
-          <p>Lorsque vous me contactez, voici comment se déroule généralement notre échange :</p>
-          <div class="feature-grid">
-            <article class="feature-card">
-              <div class="feature-icon">⏱️</div>
-              <h3>Réponse rapide</h3>
-              <p>Je m'efforce de répondre à tous les messages dans un délai de 24 à 48 heures ouvrées.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">🎯</div>
-              <h3>Échange attentif</h3>
-              <p>Je prends le temps de comprendre le contexte du poste, de l’équipe ou de votre question.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">💡</div>
-              <h3>Réponses concrètes</h3>
-              <p>Je réponds aussi précisément que possible et partage les informations utiles sur mon expérience.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">🤝</div>
-              <h3>Transparence</h3>
-              <p>Je présente clairement ma disponibilité, mes compétences et les limites de mon expérience.</p>
-            </article>
-          </div>
-        </section>
-
-        <section>
-          <h2>Sujets sur lesquels échanger</h2>
-          <p>
-            Je recherche principalement un CDI en développement front-end à partir de juillet 2027,
-            tout en restant disponible pour échanger autour du Web et de l’accessibilité.
-          </p>
-          <ul>
-            <li><strong>Opportunités professionnelles</strong> : postes de développeur front-end, principalement avec Angular et TypeScript.</li>
-            <li><strong>Accessibilité numérique</strong> : retours d’expérience sur les lecteurs d’écran, la navigation au clavier et les interfaces inclusives.</li>
-            <li><strong>Projets présentés</strong> : questions techniques ou fonctionnelles sur Ginku, Miam DV, CoursFinder et Qrela.</li>
-            <li><strong>Développement web</strong> : échanges autour de Vue.js, Node.js, des API, de Docker et du déploiement.</li>
-          </ul>
-        </section>
-
-        <section class="card section-card contact-preview">
-          <h2>Échangeons</h2>
-          <p>
-            Si mon profil correspond à votre recherche ou si vous souhaitez en savoir plus sur mon parcours,
-            envoyez-moi un message.
-          </p>
-          <BaseButton :href="`mailto:${site.email}`">
-            <span class="material-symbols-outlined" aria-hidden="true">mail</span>
-            <span>Envoyer un email</span>
-          </BaseButton>
-        </section>
-      </div>
-    </article>
-  </main>
+  <div class="contact-page">
+    <PageHeading
+      class="contact-heading"
+      title="Me contacter"
+      description="Un projet, une question ou une opportunité ?"
+    />
+    <img
+      class="contact-akari"
+      src="/illustrations/akari/akari-contact.webp"
+      srcset="
+        /illustrations/akari/akari-contact-432.webp 432w,
+        /illustrations/akari/akari-contact-648.webp 648w,
+        /illustrations/akari/akari-contact-864.webp 864w,
+        /illustrations/akari/akari-contact-1152.webp 1152w,
+        /illustrations/akari/akari-contact.webp 1536w
+      "
+      sizes="
+        (min-width: 64rem) and (orientation: landscape) min(43.2vw, 78dvh, 96rem),
+        (min-width: 34rem) and (orientation: landscape) calc(94vw - clamp(min(22rem, 62vw), 55vw, 29rem) - 0.65rem),
+        min(94vw - 1.88rem, 27rem)
+      "
+      width="1536"
+      height="1024"
+      alt=""
+      fetchpriority="high"
+      decoding="async"
+    >
+    <ContactPanel class="contact-details" />
+  </div>
 </template>
+
+<style scoped>
+.contact-page {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  padding: 1rem var(--layout-padding);
+  font-family: var(--font-sans);
+}
+
+.contact-heading {
+  --collection-title-size: clamp(2.25rem, 11vw, 5rem);
+  text-align: center;
+  min-width: 0;
+}
+
+.contact-heading :deep(.collection-title) {
+  align-items: center;
+  gap: 0.32em;
+  line-height: 0.95;
+  letter-spacing: var(--tracking-display);
+}
+
+.contact-heading :deep(.collection-title__star) {
+  font-size: 0.55em;
+}
+
+.contact-heading :deep(.collection-description) {
+  margin-top: 0.15em;
+  font: 600 clamp(1.125rem, 2vw, 4rem) / 1.25 var(--font-sans);
+  color: var(--color-moonlight);
+}
+
+.contact-akari {
+  width: min(94%, 27rem);
+  margin-top: 0.75rem;
+  align-self: end;
+  pointer-events: none;
+  user-select: none;
+}
+
+.contact-details {
+  width: min(100%, 37.5rem);
+}
+
+/* Garder deux lignes équilibrées pendant le chargement de Nunito Sans. */
+@container (width < 27rem) {
+  .contact-heading :deep(.collection-description) {
+    max-width: 18em;
+    margin-inline: auto;
+  }
+}
+
+@container (width < 16rem) {
+  .contact-heading {
+    --collection-title-size: min(2rem, 21cqi);
+  }
+
+  .contact-heading :deep(.collection-title__star) {
+    display: none;
+  }
+}
+
+@media (34rem <= width < 64rem) and (orientation: landscape) {
+  .contact-page {
+    grid-template-columns: minmax(0, 1fr) clamp(min(22rem, 62vw), 55vw, 29rem);
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.6rem var(--layout-padding) 1rem;
+  }
+
+  .contact-heading {
+    --collection-title-size: clamp(2.25rem, 9dvh, 4rem);
+    grid-column: 1 / -1;
+  }
+
+  .contact-akari {
+    align-self: center;
+    width: 100%;
+    margin-top: 0;
+  }
+
+  /* Laisser toute la largeur à la carte quand le texte est agrandi. */
+  @container (width < 26rem) {
+    .contact-akari {
+      grid-column: 1 / -1;
+      width: 40vw;
+    }
+
+    .contact-details {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+@media (width >= 64rem) and (orientation: landscape) {
+  .contact-page {
+    grid-template-columns: 46.4% minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    row-gap: 2.4dvh;
+    /* Le garde-corps du décor se situe à 80 % de la hauteur de l’écran. */
+    padding: 1dvh 0 max(1rem, min(20dvh - 3rem, 100dvh - 35rem));
+    align-items: start;
+  }
+
+  .contact-heading {
+    --collection-title-size: clamp(4rem, min(6.25vw, 11dvh), 13rem);
+    grid-column: 1 / -1;
+    max-width: 74%;
+  }
+
+  .contact-heading :deep(.collection-description) {
+    margin-top: 0;
+  }
+
+  .contact-akari {
+    justify-self: end;
+    width: min(93%, 78dvh, 96rem);
+    margin-top: 0;
+    translate: 4% 2%;
+  }
+
+  .contact-details {
+    place-self: center start;
+    margin-bottom: 4.5dvh;
+    width: clamp(28rem, min(38vw, 63.5dvh), 75rem);
+    max-width: 96%;
+  }
+}
+
+@media (forced-colors: active) {
+  .contact-page {
+    background: Canvas;
+  }
+}
+</style>
