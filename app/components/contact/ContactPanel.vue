@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ExternalLink, Mail, Send } from "lucide-vue-next";
 import { siGithub } from "simple-icons";
+import EmailAddress from "./EmailAddress.vue";
 import MagicButton from "~/components/ui/MagicButton.vue";
 import MagicDivider from "~/components/ui/MagicDivider.vue";
 import ProjectPanel from "~/components/ui/ProjectPanel.vue";
@@ -12,7 +13,7 @@ import { email, profiles } from "~/data/contact";
   <ProjectPanel class="contact-panel" color="blue" stars="corners">
     <div class="contact-card">
       <Mail class="envelope" :stroke-width="1.25" aria-hidden="true" />
-      <p class="email">{{ email }}</p>
+      <EmailAddress :email />
 
       <MagicButton class="send" :to="`mailto:${email}`">
         <Send :stroke-width="1.5" aria-hidden="true" />
@@ -69,11 +70,6 @@ import { email, profiles } from "~/data/contact";
   scale: 1.2 1;
   height: 13cqi;
   filter: drop-shadow(0 0 0.25em var(--color-purple-400));
-}
-
-.email {
-  font-size: 1.17em;
-  font-weight: 800;
 }
 
 .contact-card .send {
@@ -152,10 +148,6 @@ h2 {
 @container (width < 24rem) {
   .contact-card {
     padding-block: 1.5rem 2rem;
-  }
-
-  .email {
-    font-size: 1em;
   }
 
   .contact-card .send {
