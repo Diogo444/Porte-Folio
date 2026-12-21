@@ -188,6 +188,27 @@ const icons = {
   }
 }
 
+@media (width < 25rem) {
+  .article-hero__actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width < 23rem) {
+  .article-hero__title {
+    padding-inline-start: 0;
+    text-align: center;
+  }
+
+  .article-hero__subtitle {
+    display: grid;
+    align-items: center;
+    min-height: 7.5rem;
+    padding-inline-start: 5.5rem;
+    text-align: start;
+  }
+}
+
 /* Sur tablette, la présentation accompagne la capture sous un titre commun. */
 @media (48rem <= width < 75rem), (width >= 48rem) and (orientation: portrait) {
   .article-hero {

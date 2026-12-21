@@ -152,6 +152,12 @@ useHead({
   min-width: 0;
 }
 
+@media (width < 23rem) {
+  .project-article-page__guide {
+    margin-block-start: 3.75rem;
+  }
+}
+
 @media (48rem <= width < 75rem), (width >= 48rem) and (orientation: portrait) {
   .project-article-page__guide {
     width: 6.5rem;
