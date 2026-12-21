@@ -2,38 +2,12 @@
 import CollectionPage from "~/components/layout/CollectionPage.vue";
 import JourneyProfile from "~/components/journey/JourneyProfile.vue";
 import ExperienceTimeline from "~/components/journey/ExperienceTimeline.vue";
+import { experiences } from "~/data/experiences";
 
 useSeo(
   "Formation et expériences – Diogo Andrade",
   "Mon parcours à Besançon en BTS CIEL, option informatique et réseaux, et mes expériences en développement web avec Angular et WordPress."
 );
-
-const experiences = [
-  {
-    title: "Wooplee · CDD",
-    period: "Juillet 2026",
-    description: "Un assistant IA pour administrer WordPress.",
-    color: "pink"
-  },
-  {
-    title: "Wooplee · Stage",
-    period: "Mai – juillet 2026",
-    description: "Création de widgets Elementor accessibles.",
-    color: "blue"
-  },
-  {
-    title: "Amphenol FCI · Stages",
-    period: "2024 – 2025",
-    description: "Traçabilité et gestion des signatures e-mail.",
-    color: "cyan"
-  },
-  {
-    title: "Mes premiers sites web",
-    period: "2024",
-    description: "Stages au Club Arcade et chez IDEE Numérique.",
-    color: "gold"
-  }
-] as const;
 </script>
 
 <template>

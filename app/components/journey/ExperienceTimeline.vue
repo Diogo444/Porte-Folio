@@ -1,26 +1,22 @@
 <script setup lang="ts">
 import ProjectPanel from "~/components/ui/ProjectPanel.vue";
-import type { Project } from "~/data/projects";
+import type { Experience } from "~/data/experiences";
 
-type Experience = {
-  title: string;
-  period: string;
-  description: string;
-  color: Project["color"];
-};
+const colors = ["pink", "blue", "cyan", "gold"] as const;
 
 defineProps<{ experiences: readonly Experience[] }>();
 </script>
 
 <template>
   <ol class="timeline" role="list" aria-label="Expériences professionnelles">
-    <li v-for="experience in experiences" :key="experience.title">
-      <ProjectPanel class="experience-panel" :color="experience.color" :stars="false">
+    <li v-for="(experience, index) in experiences" :key="experience.period">
+      <ProjectPanel class="experience-panel" :color="colors[index % colors.length]!" :stars="false">
         <div class="experience">
           <div class="experience__heading">
-            <h2>{{ experience.title }}</h2>
+            <h2>{{ experience.organization }} · {{ experience.contract }}</h2>
             <p>{{ experience.period }}</p>
           </div>
+          <p class="experience__role">{{ experience.role }} · {{ experience.city }}</p>
           <p>{{ experience.description }}</p>
         </div>
       </ProjectPanel>
@@ -86,9 +82,9 @@ li::after {
   display: grid;
   align-content: center;
   gap: 0.3em;
-  padding: 0.45em 5.5cqi 0.825em;
-  font-size: clamp(1rem, 2.85cqi, 1.25rem);
-  line-height: 1.35;
+  padding: 0.85em 5cqi 1.15em;
+  font-size: clamp(1rem, 2.65cqi, 1.1875rem);
+  line-height: 1.4;
   font-weight: 600;
   text-shadow: 0 1px 3px var(--color-night-950);
   overflow-wrap: anywhere;
@@ -104,15 +100,20 @@ li::after {
 }
 
 h2 {
-  font-size: 2em;
+  font-size: 1.9em;
   font-weight: 700;
   line-height: 1.05;
 }
 
 .experience__heading p {
   font-style: italic;
-  font-size: 1.5em;
+  font-size: 1.3em;
   line-height: 1.15;
+}
+
+.experience__role {
+  color: var(--accent);
+  font-weight: 750;
 }
 
 @container (width < 32rem) {
