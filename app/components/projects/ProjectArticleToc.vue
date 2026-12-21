@@ -1,20 +1,19 @@
 <script setup lang="ts">
-import { ArrowLeft } from "lucide-vue-next";
 import type { ArticleSection } from "~/data/project-articles";
 
 defineProps<{ sections: ArticleSection[] }>();
+const titleId = useId();
 </script>
 
 <template>
-  <nav class="article-toc" aria-labelledby="article-toc-title">
-    <p id="article-toc-title" class="article-toc__title">Dans cet article</p>
+  <nav class="article-toc" :aria-labelledby="titleId">
+    <p :id="titleId" class="article-toc__title">Dans cet article</p>
     <ul role="list">
       <li v-for="section in sections" :key="section.id">
         <a :href="`#${section.id}`">{{ section.label }}</a>
       </li>
     </ul>
     <NuxtLink to="/projets" prefetch-on="interaction" class="article-toc__back">
-      <ArrowLeft :size="18" aria-hidden="true" />
       Retour aux projets
     </NuxtLink>
   </nav>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ArrowLeft } from "lucide-vue-next";
 import Akari from "~/components/character/Akari.vue";
 import ProjectArticleHero from "~/components/projects/ProjectArticleHero.vue";
 import ProjectArticleBody from "~/components/projects/ProjectArticleBody.vue";
@@ -70,6 +71,10 @@ useHead({
 
 <template>
   <article class="project-article-page" aria-labelledby="project-title">
+    <NuxtLink to="/projets" prefetch-on="interaction" class="project-article-page__back">
+      <ArrowLeft :size="18" aria-hidden="true" />
+      Tous les projets
+    </NuxtLink>
     <ProjectArticleHero
       class="project-article-page__hero"
       :project="project"
@@ -94,8 +99,8 @@ useHead({
 .project-article-page {
   display: grid;
   grid-template-areas:
+    "back"
     "hero"
-    "guide"
     "body";
   grid-template-columns: minmax(0, 1fr);
   justify-items: stretch;
@@ -112,10 +117,34 @@ useHead({
   grid-area: hero;
 }
 
+.project-article-page__back {
+  grid-area: back;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--color-moonlight);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-shadow: 0 1px 4px var(--color-night-950);
+}
+
 .project-article-page__guide {
-  grid-area: guide;
-  justify-self: center;
-  width: min(30vw, 7rem);
+  grid-area: hero;
+  align-self: start;
+  justify-self: start;
+  z-index: 1;
+  width: 5rem;
+  height: 7.5rem;
+  margin: 1rem 1.5rem 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.project-article-page__guide :deep(.akari) {
+  width: 180%;
+  translate: -20% 0;
 }
 
 .project-article-page__body {
@@ -124,6 +153,10 @@ useHead({
 }
 
 @media (width >= 64rem) and (orientation: landscape) {
+  .project-article-page__back {
+    display: none;
+  }
+
   .project-article-page {
     grid-template-areas:
       "guide hero"
@@ -134,11 +167,20 @@ useHead({
   }
 
   .project-article-page__guide {
+    grid-area: guide;
     position: sticky;
     top: 1rem;
     align-self: start;
     justify-self: end;
     width: min(133%, calc(100% + max(var(--layout-padding), (100vw - var(--layout-max-width)) / 2)));
+    height: auto;
+    margin: 0;
+    overflow: visible;
+  }
+
+  .project-article-page__guide :deep(.akari) {
+    width: 100%;
+    translate: none;
   }
 }
 

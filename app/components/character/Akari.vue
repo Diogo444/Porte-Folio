@@ -11,7 +11,7 @@ const image = computed(() => {
     return {
       src: "/illustrations/akari/akari-debout.webp",
       srcset: "/illustrations/akari/akari-debout-320.webp 320w, /illustrations/akari/akari-debout-640.webp 640w, /illustrations/akari/akari-debout.webp 1024w",
-      sizes: "(min-width: 64rem) and (orientation: landscape) min(26vw, 29rem), min(30vw, 7rem)",
+      sizes: "(min-width: 64rem) and (orientation: landscape) min(26vw, 29rem), 9rem",
       width: 1024,
       height: 1536
     };

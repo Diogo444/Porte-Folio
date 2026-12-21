@@ -22,11 +22,21 @@ const icons = {
 <template>
   <ProjectPanel as="header" :color="project.color" deep>
     <div class="article-hero">
+      <h1 id="project-title" class="article-hero__title">
+        {{ project.title }}
+        <span class="article-hero__subtitle">{{ article.subtitle }}</span>
+      </h1>
+
+      <div class="article-hero__preview">
+        <img
+          v-bind="image"
+          sizes="(min-width: 75rem) min(29vw, 29rem), (min-width: 64rem) 32vw, calc(100vw - 5rem)"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+
       <div class="article-hero__details">
-        <h1 id="project-title" class="article-hero__title">
-          {{ project.title }}
-          <span class="article-hero__subtitle">{{ article.subtitle }}</span>
-        </h1>
         <p>{{ article.introduction }}</p>
         <p class="article-hero__technologies">{{ article.technologies.join(" · ") }}</p>
 
@@ -43,15 +53,6 @@ const icons = {
           </template>
         </div>
       </div>
-
-      <div class="article-hero__preview">
-        <img
-          v-bind="image"
-          sizes="(min-width: 75rem) min(29vw, 29rem), (min-width: 64rem) 32vw, calc(100vw - 5rem)"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </div>
     </div>
   </ProjectPanel>
 </template>
@@ -60,12 +61,14 @@ const icons = {
 .article-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "heading" "preview" "details";
   align-items: center;
   gap: clamp(1rem, 2.5cqi, 1.5rem);
   padding: clamp(1.25rem, 2cqi, 1.5rem) clamp(1.5rem, 3.8cqi, 2.5rem);
 }
 
 .article-hero__details {
+  grid-area: details;
   display: grid;
   gap: 0.35rem;
   min-width: 0;
@@ -76,6 +79,11 @@ const icons = {
 }
 
 .article-hero__title {
+  grid-area: heading;
+  min-width: 0;
+  min-height: 0;
+  align-content: center;
+  overflow-wrap: anywhere;
   font: 700 clamp(2.6rem, 5.8cqi, 4rem) / 1.04 var(--font-display);
   text-shadow: 0 0 0.75rem var(--glass), 0 0 0.55rem var(--light);
 }
@@ -127,6 +135,7 @@ const icons = {
 }
 
 .article-hero__preview {
+  grid-area: preview;
   aspect-ratio: 16 / 10;
   min-width: 0;
   overflow: hidden;
@@ -143,9 +152,54 @@ const icons = {
   object-fit: contain;
 }
 
-@container (width >= 43rem) {
-  .article-hero {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+@media (width < 64rem), (orientation: portrait) {
+  .article-hero__title {
+    min-height: 7rem;
+    padding-inline-start: 5.75rem;
+    font-size: clamp(2.1rem, 6cqi, 3rem);
+  }
+
+  .article-hero__subtitle {
+    font-size: clamp(1.125rem, 3.8cqi, 1.35rem);
+  }
+
+  .article-hero__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .article-hero__preview {
+    max-height: 22rem;
+  }
+
+  .article-hero__button:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .article-hero__button,
+  .article-hero__text-link {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .article-hero__text-link {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (width >= 64rem) and (orientation: landscape) {
+  @container (width >= 43rem) {
+    .article-hero {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      grid-template-areas: "heading preview" "details preview";
+      row-gap: 0.35rem;
+    }
+
+    .article-hero__title {
+      min-height: 0;
+      padding-inline-start: 0;
+    }
   }
 }
 </style>
