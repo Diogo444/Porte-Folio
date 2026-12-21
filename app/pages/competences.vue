@@ -1,24 +1,80 @@
 <script setup lang="ts">
-import SectionPage from "~/components/layout/SectionPage.vue";
+import { CodeXml, Database, FileCheck2, Keyboard, PersonStanding, Server } from "lucide-vue-next";
+import {
+  siAngular, siCaddy, siDocker, siGithubactions, siMysql,
+  siNestjs, siNodedotjs, siTypescript, siVuedotjs
+} from "simple-icons";
+import CollectionPage from "~/components/layout/CollectionPage.vue";
+import NvdaIcon from "~/components/skills/NvdaIcon.vue";
+import SkillCard from "~/components/skills/SkillCard.vue";
 
 useSeo(
   "Compétences en développement web – Diogo Andrade",
-  "Mes compétences en développement front-end avec Angular, Vue.js et TypeScript, en accessibilité numérique et en intégration d’API Node.js."
+  "Je crée des interfaces avec Angular, Vue.js et TypeScript, teste leur accessibilité avec NVDA, développe des API Node.js et automatise le déploiement avec Docker."
 );
+
+const groups = [
+  {
+    title: "Interfaces web",
+    description: "Je crée des interfaces adaptées au mobile et au bureau.",
+    color: "pink",
+    icon: CodeXml,
+    skills: [
+      { label: "Angular", logo: siAngular, color: "#ff285d" },
+      { label: "Vue.js", logo: siVuedotjs, color: "#42d392" },
+      { label: "TypeScript", logo: siTypescript, color: "#48baff" }
+    ]
+  },
+  {
+    title: "Accessibilité",
+    description: "Je teste la navigation au clavier et la lecture avec NVDA.",
+    color: "blue",
+    icon: PersonStanding,
+    skills: [
+      { label: "Clavier", icon: Keyboard },
+      { label: "NVDA", icon: NvdaIcon },
+      { label: "RGAA", icon: FileCheck2 }
+    ]
+  },
+  {
+    title: "API et données",
+    description: "Je relie mes applications à une base de données via une API.",
+    color: "cyan",
+    icon: Database,
+    skills: [
+      { label: "Node.js", logo: siNodedotjs, color: "#a6e826" },
+      { label: "NestJS", logo: siNestjs, color: "#ff315d" },
+      { label: "MySQL", logo: siMysql, color: "currentColor" }
+    ]
+  },
+  {
+    title: "Déploiement",
+    description: "J’automatise la mise en ligne de mes projets.",
+    color: "gold",
+    icon: Server,
+    skills: [
+      { label: "Docker", logo: siDocker, color: "#36bcff" },
+      { label: "GitHub Actions", logo: siGithubactions, color: "#36bcff" },
+      { label: "Caddy", logo: siCaddy, color: "#72ef80" }
+    ]
+  }
+] as const;
 </script>
 
 <template>
-  <SectionPage title="Mes compétences">
-    <p>
-      Je développe des interfaces avec Angular, Vue.js et TypeScript.
-      Je prête une attention particulière à la navigation au clavier,
-      à la lisibilité et à l’adaptation aux petits écrans.
-    </p>
-    <p>
-      Pour relier ces interfaces aux données, je travaille aussi avec
-      Node.js et NestJS. J’ai notamment utilisé Angular et Node.js
-      pour développer une application de traçabilité.
-    </p>
-    <NuxtLink to="/projets" prefetch-on="interaction">Découvrir mes projets</NuxtLink>
-  </SectionPage>
+  <CollectionPage
+    class="skills-page"
+    title="Mes compétences"
+    description="Du premier écran à la mise en ligne"
+  >
+    <li v-for="group in groups" :key="group.title">
+      <SkillCard v-bind="group" />
+    </li>
+  </CollectionPage>
 </template>
+
+<style scoped>
+.skills-page {
+  max-width: calc(78rem + 2 * var(--layout-padding));
+}
+</style>
