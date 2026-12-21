@@ -44,8 +44,12 @@ function rotateGems(event: Event) {
   max-height: 72svh;
   overflow-y: auto;
   overscroll-behavior-y: contain;
-  scrollbar-color: var(--color-purple-200) var(--color-night-800);
+  scrollbar-width: none;
   border-radius: 0.5rem;
+}
+
+.timeline-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 .timeline-scroll:not(:focus-visible) {
