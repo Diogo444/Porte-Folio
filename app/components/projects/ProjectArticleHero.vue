@@ -30,7 +30,7 @@ const icons = {
       <div class="article-hero__preview">
         <img
           v-bind="image"
-          sizes="(min-width: 75rem) min(29vw, 29rem), (min-width: 64rem) 32vw, calc(100vw - 5rem)"
+          sizes="(min-width: 75rem) and (orientation: landscape) min(29vw, 29rem), (min-width: 48rem) calc(47vw - 3rem), calc(100vw - 5rem)"
           fetchpriority="high"
           decoding="async"
         />
@@ -152,7 +152,7 @@ const icons = {
   object-fit: contain;
 }
 
-@media (width < 64rem), (orientation: portrait) {
+@media (width < 75rem), (orientation: portrait) {
   .article-hero__title {
     min-height: 7rem;
     padding-inline-start: 5.75rem;
@@ -188,7 +188,40 @@ const icons = {
   }
 }
 
-@media (width >= 64rem) and (orientation: landscape) {
+/* Sur tablette, la présentation accompagne la capture sous un titre commun. */
+@media (48rem <= width < 75rem), (width >= 48rem) and (orientation: portrait) {
+  .article-hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "heading heading" "preview details";
+    align-items: start;
+  }
+
+  .article-hero__title {
+    min-height: 8rem;
+    padding-inline-start: 7.25rem;
+  }
+
+  .article-hero__preview {
+    width: 100%;
+    max-height: none;
+  }
+
+  .article-hero__details {
+    gap: 0.65rem;
+    line-height: 1.5;
+  }
+
+  .article-hero__actions {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .article-hero__button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (width >= 75rem) and (orientation: landscape) {
   @container (width >= 43rem) {
     .article-hero {
       grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);

@@ -152,7 +152,15 @@ useHead({
   min-width: 0;
 }
 
-@media (width >= 64rem) and (orientation: landscape) {
+@media (48rem <= width < 75rem), (width >= 48rem) and (orientation: portrait) {
+  .project-article-page__guide {
+    width: 6.5rem;
+    height: 8.5rem;
+    margin-inline-start: clamp(1.5rem, 3.8vw, 2.5rem);
+  }
+}
+
+@media (width >= 75rem) and (orientation: landscape) {
   .project-article-page__back {
     display: none;
   }

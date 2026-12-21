@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ArrowLeft, ChevronRight } from "lucide-vue-next";
 import type { ArticleSection } from "~/data/project-articles";
 
 defineProps<{ sections: ArticleSection[] }>();
@@ -10,10 +11,14 @@ const titleId = useId();
     <p :id="titleId" class="article-toc__title">Dans cet article</p>
     <ul role="list">
       <li v-for="section in sections" :key="section.id">
-        <a :href="`#${section.id}`">{{ section.label }}</a>
+        <a :href="`#${section.id}`">
+          <span>{{ section.label }}</span>
+          <ChevronRight :size="16" aria-hidden="true" />
+        </a>
       </li>
     </ul>
     <NuxtLink to="/projets" prefetch-on="interaction" class="article-toc__back">
+      <ArrowLeft :size="16" aria-hidden="true" />
       Retour aux projets
     </NuxtLink>
   </nav>
@@ -38,45 +43,42 @@ const titleId = useId();
 
 .article-toc ul {
   display: grid;
-  gap: 0.125rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.5rem;
 }
 
 .article-toc a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0.25rem;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  height: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--glass) 50%, var(--color-night-950));
+  text-decoration: none;
   color: var(--accent);
   line-height: 1.3;
 }
 
 .article-toc a:is(:hover, :focus-visible) {
   color: var(--color-moonlight);
+  border-color: var(--accent);
+  background: var(--glass);
+  box-shadow: inset 0 0 8px color-mix(in srgb, var(--light) 20%, transparent);
+}
+
+.article-toc a svg {
+  flex-shrink: 0;
+  color: var(--accent);
 }
 
 .article-toc__back {
-  gap: 0.4rem;
-  padding-block-start: 0.5rem;
-  border-top: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-}
-
-.article-toc__back svg {
-  flex-shrink: 0;
-}
-
-@media (width >= 22rem) {
-  .article-toc ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.25rem 0.5rem;
-  }
-}
-
-@media (width >= 48rem) {
-  .article-toc ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  justify-content: flex-start;
+  margin-block-start: 0.25rem;
+  background: transparent;
 }
 
 @media (width >= 75rem) and (height >= 44rem) and (orientation: landscape) {
@@ -85,7 +87,8 @@ const titleId = useId();
   }
 
   .article-toc a {
-    min-height: 1.75rem;
+    min-height: 2.5rem;
+    padding: 0.45rem 0.6rem;
   }
 }
 </style>
