@@ -39,6 +39,7 @@ function closeContents(event: MouseEvent) {
 
 <style scoped>
 .article-body {
+  --reading-height: clamp(16rem, 50dvh, 30rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
@@ -57,8 +58,7 @@ function closeContents(event: MouseEvent) {
 
 .article-body__mobile-toc {
   grid-area: toc;
-  position: sticky;
-  top: 0.5rem;
+  position: relative;
   z-index: 2;
   min-width: 0;
   border: 1px solid var(--accent);
@@ -96,10 +96,16 @@ function closeContents(event: MouseEvent) {
 }
 
 .article-body__mobile-toc > :deep(.article-toc) {
-  max-height: min(60dvh, 26rem);
+  position: absolute;
+  inset-inline: -1px;
+  top: 100%;
+  max-height: var(--reading-height);
   overflow-y: auto;
   padding: 0.5rem 0.75rem 0.75rem;
-  border-top: 1px solid var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 0 0 0.75rem 0.75rem;
+  background: var(--color-night-800);
+  overscroll-behavior-y: contain;
 }
 
 .article-body__reading {
@@ -107,13 +113,20 @@ function closeContents(event: MouseEvent) {
   display: grid;
   gap: 1.25rem;
   min-width: 0;
+  height: var(--reading-height);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--accent) var(--color-night-950);
+  padding-block: 0.15rem 0.5rem;
+  padding-inline-end: 0.5rem;
+  align-content: start;
 }
 
 .article-body__reading:focus-visible {
   outline-offset: 0.35rem;
 }
 
-/* La maquette prévoit une zone de lecture défilante sur les grands écrans. */
 @media (width >= 75rem) and (height >= 44rem) and (orientation: landscape) {
   .article-body {
     --reading-height: clamp(18rem, 41dvh, 30rem);
@@ -126,6 +139,7 @@ function closeContents(event: MouseEvent) {
     display: grid;
     max-height: var(--reading-height);
     overflow-y: auto;
+    overscroll-behavior-y: contain;
     padding-inline: 0.9rem 0.25rem;
     border-inline-start: 1px solid var(--accent);
   }
@@ -135,11 +149,7 @@ function closeContents(event: MouseEvent) {
   }
 
   .article-body__reading {
-    max-height: var(--reading-height);
-    overflow-y: auto;
     padding-inline-end: 1rem;
-    padding-block: 0.15rem 0.5rem;
-    scrollbar-color: var(--accent) var(--color-night-950);
   }
 }
 </style>

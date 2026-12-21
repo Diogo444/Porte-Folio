@@ -29,14 +29,8 @@ defineProps<{ section: ArticleSection }>();
   padding-block-end: 0.4rem;
   border-bottom: 1px solid var(--accent);
   font: 700 clamp(1.7rem, 3cqi, 2.15rem) / 1.15 var(--font-display);
-  scroll-margin-block: 5rem;
+  scroll-margin-block: 0.75rem;
   text-shadow: 0 0 8px color-mix(in srgb, var(--light) 35%, transparent);
-}
-
-@media (width >= 75rem) and (height >= 44rem) and (orientation: landscape) {
-  .article-section h2 {
-    scroll-margin-block: 0.75rem;
-  }
 }
 
 .article-section__body {
