@@ -5,6 +5,11 @@ import type { Experience } from "~/data/experiences";
 const colors = ["pink", "blue", "cyan", "gold"] as const;
 
 defineProps<{ experiences: readonly Experience[] }>();
+
+function rotateGems(event: Event) {
+  const scroller = event.currentTarget as HTMLElement;
+  scroller.style.setProperty("--gem-rotation", `${scroller.scrollTop * 0.4}deg`);
+}
 </script>
 
 <template>
@@ -13,9 +18,11 @@ defineProps<{ experiences: readonly Experience[] }>();
     role="region"
     aria-label="Expériences professionnelles"
     tabindex="0"
+    @scroll.passive="rotateGems"
   >
     <ol class="timeline" role="list">
       <li v-for="(experience, index) in experiences" :key="experience.period">
+        <span class="gem" aria-hidden="true" />
         <ProjectPanel class="experience-panel" :color="colors[index % colors.length]!" :stars="false">
           <div class="experience">
             <div class="experience__heading">
@@ -82,25 +89,49 @@ li {
 }
 
 li::before,
-li::after {
+.gem {
   position: absolute;
-  content: "";
   top: 50%;
   left: calc(var(--rail) / 2);
   width: calc(var(--rail) / 2);
 }
 
 li::before {
+  content: "";
   background: var(--color-pink-50);
   height: 1px;
   box-shadow: 0 0 5px var(--color-pink-400);
 }
 
-li::after {
+.gem {
   translate: -50% -50%;
   aspect-ratio: 40 / 56;
+  pointer-events: none;
+}
+
+.gem::before,
+.gem::after {
+  position: absolute;
+  inset: 0;
   background: url("~/assets/illustrations/losange.svg") center / contain no-repeat;
   filter: drop-shadow(0 0 6px var(--color-pink-400));
+}
+
+.gem::before {
+  content: "";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gem {
+    transform-style: preserve-3d;
+    transform: perspective(12rem) rotateY(var(--gem-rotation, 0deg));
+  }
+
+  /* La seconde face maintient le losange visible pendant les quarts de tour. */
+  .gem::after {
+    content: "";
+    transform: rotateY(90deg);
+  }
 }
 
 .timeline .experience-panel {
@@ -165,7 +196,7 @@ h2 {
 }
 
 @media (width < 20rem) {
-  .timeline::before, li::before, li::after {
+  .timeline::before, li::before, .gem {
     display: none;
   }
 
