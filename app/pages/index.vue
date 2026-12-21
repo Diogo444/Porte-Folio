@@ -76,6 +76,10 @@ useHead({
     max-width: none;
   }
 
+  .home-navigation-area {
+    padding-bottom: clamp(1.25rem, 3.5dvh, 2.5rem);
+  }
+
   .home-akari-area {
     justify-self: start;
   }

@@ -3,10 +3,14 @@ import FooterBrand from "./footer/FooterBrand.vue";
 import FooterContact from "./footer/FooterContact.vue";
 import FooterLegalBar from "./footer/FooterLegalBar.vue";
 import FooterLinks from "./footer/FooterLinks.vue";
+
+defineProps<{
+  grounded?: boolean;
+}>();
 </script>
 
 <template>
-  <footer class="app-footer">
+  <footer class="app-footer" :class="{ 'app-footer--grounded': grounded }">
     <span class="app-footer__star" aria-hidden="true">✦</span>
 
     <div class="app-footer__container">
@@ -26,6 +30,7 @@ import FooterLinks from "./footer/FooterLinks.vue";
   position: relative;
   container-type: inline-size;
   z-index: var(--z-content);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
   font-family: var(--font-sans);
   color: var(--color-text-primary);
   background:
@@ -38,6 +43,10 @@ import FooterLinks from "./footer/FooterLinks.vue";
     );
   backdrop-filter: blur(12px) saturate(1.15);
   box-shadow: 0 -12px 32px rgb(11 10 31 / 28%);
+}
+
+.app-footer--grounded {
+  margin-top: 0;
 }
 
 .app-footer::before {

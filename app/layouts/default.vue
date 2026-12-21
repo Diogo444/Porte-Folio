@@ -14,6 +14,7 @@ const fixedBackgroundPages = new Set([
   "politique-de-confidentialite",
   "accessibilite"
 ]);
+const groundedFooterPages = new Set(["index", "contact"]);
 
 watch(() => route.path, () => {
   if (!route.hash) main.value?.focus({ preventScroll: true });
@@ -36,7 +37,7 @@ watch(() => route.path, () => {
       <slot />
     </main>
 
-    <AppFooter />
+    <AppFooter :grounded="groundedFooterPages.has(String(route.name))" />
   </div>
 </template>
 
@@ -53,5 +54,9 @@ watch(() => route.path, () => {
 main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+}
+
+main:focus {
+  outline: none;
 }
 </style>
