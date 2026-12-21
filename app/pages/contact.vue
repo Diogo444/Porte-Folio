@@ -42,6 +42,18 @@ useHead({
     <img
       class="contact-akari"
       src="/illustrations/akari/akari-contact.webp"
+      srcset="
+        /illustrations/akari/akari-contact-432.webp 432w,
+        /illustrations/akari/akari-contact-648.webp 648w,
+        /illustrations/akari/akari-contact-864.webp 864w,
+        /illustrations/akari/akari-contact-1152.webp 1152w,
+        /illustrations/akari/akari-contact.webp 1536w
+      "
+      sizes="
+        (min-width: 64rem) and (orientation: landscape) min(43.2vw, 78dvh, 96rem),
+        (min-width: 34rem) and (orientation: landscape) calc(94vw - clamp(min(22rem, 62vw), 55vw, 29rem) - 0.65rem),
+        min(94vw - 1.88rem, 27rem)
+      "
       width="1536"
       height="1024"
       alt=""
