@@ -29,7 +29,6 @@ function rotateGems(event: Event) {
               <h2>{{ experience.organization }} · {{ experience.contract }}</h2>
               <p>{{ experience.period }}</p>
             </div>
-            <p class="experience__role">{{ experience.role }} · {{ experience.city }}</p>
             <p>{{ experience.description }}</p>
           </div>
         </ProjectPanel>
@@ -143,7 +142,7 @@ li::before {
   display: grid;
   align-content: center;
   gap: 0.3em;
-  padding: 0.85em 5cqi 1.15em;
+  padding: 0.65em 5cqi 0.8em;
   font-size: clamp(1rem, 2.65cqi, 1.1875rem);
   line-height: 1.4;
   font-weight: 600;
@@ -156,7 +155,7 @@ li::before {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  column-gap: 1em;
+  column-gap: 0.75em;
   font-family: var(--font-display);
 }
 
@@ -168,13 +167,8 @@ h2 {
 
 .experience__heading p {
   font-style: italic;
-  font-size: 1.3em;
+  font-size: 1.25em;
   line-height: 1.15;
-}
-
-.experience__role {
-  color: var(--accent);
-  font-weight: 750;
 }
 
 @container (width < 32rem) {
@@ -189,10 +183,6 @@ h2 {
 
   h2 {
     font-size: 1.6em;
-  }
-
-  .experience__heading p {
-    font-size: 1.25em;
   }
 }
 
