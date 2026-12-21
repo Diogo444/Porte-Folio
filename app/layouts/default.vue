@@ -14,7 +14,10 @@ watch(() => route.path, () => {
 
 <template>
   <div class="app-layout">
-    <FantasyBackground :fixed="fixedBackgroundPages.has(String(route.name))" />
+    <FantasyBackground
+      :fixed="fixedBackgroundPages.has(String(route.name))"
+      :fetch-priority="route.name === 'contact' ? 'low' : 'high'"
+    />
     <a href="#main-content" class="skip-link">
       Aller au contenu principal
     </a>

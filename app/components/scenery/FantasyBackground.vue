@@ -1,5 +1,8 @@
 <script setup lang="ts">
-defineProps<{ fixed?: boolean }>();
+defineProps<{
+  fixed?: boolean;
+  fetchPriority: "high" | "low";
+}>();
 </script>
 
 <template>
@@ -21,7 +24,7 @@ defineProps<{ fixed?: boolean }>();
       width="1672"
       height="941"
       alt=""
-      fetchpriority="high"
+      :fetchpriority="fetchPriority"
       loading="eager"
       decoding="async"
     />
