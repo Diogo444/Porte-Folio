@@ -110,4 +110,22 @@ li span {
     max-width: none;
   }
 }
+
+/* Les libellés restent lisibles lorsque la taille du texte augmente. */
+@container (width < 18rem) {
+  .skill-card {
+    padding-inline: 6cqi;
+  }
+
+  h2 {
+    flex-direction: column;
+    text-align: center;
+    font-size: 1.125rem;
+  }
+
+  ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
 </style>
