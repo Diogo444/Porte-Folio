@@ -109,6 +109,21 @@ defineProps<{
   text-shadow: 0 0 10px rgb(173 160 255 / 35%);
 }
 
+.legal-page__content :deep(h3) {
+  margin-top: 0.35rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-blue-200);
+}
+
+.legal-page__content :deep(code) {
+  padding: 0.1em 0.35em;
+  border-radius: 0.25em;
+  background: var(--color-night-950);
+  color: var(--color-blue-200);
+  font-size: 0.92em;
+}
+
 .legal-page__content :deep(ul) {
   display: grid;
   gap: 0.45rem;

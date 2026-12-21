@@ -40,7 +40,7 @@ export default defineNuxtConfig({
           "font-src 'self'",
           "style-src 'self' 'unsafe-inline'",
           "script-src 'self' 'unsafe-inline'",
-          "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+          "connect-src 'self'",
         ].join("; "),
 
         "Permissions-Policy":

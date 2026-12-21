@@ -7,7 +7,7 @@ export type LegalLink = {
 
 export const legalLinks: readonly LegalLink[] = [
   { label: "Mentions légales", to: "/mentions-legales" },
-  { label: "Confidentialité", to: "/confidentialite" },
+  { label: "Politique de confidentialité", to: "/politique-de-confidentialite" },
   { label: "Accessibilité", to: "/accessibilite" }
 ];
 
@@ -25,14 +25,18 @@ export const legalInfo = {
   updatedAt: "21 décembre 2026",
   publisher: {
     name: siteIdentity.name,
-    status: "Particulier — Portfolio personnel (site non commercial)",
+    status: "Particulier (site personnel à caractère non commercial)",
     location: siteIdentity.location,
-    email: siteIdentity.email
+    email: siteIdentity.email,
+    url: siteIdentity.siteUrl
   },
   publicationDirector: siteIdentity.name,
   host: {
-    name: "À compléter (nom de l’hébergeur)",
-    address: "À compléter (adresse postale de l’hébergeur)",
-    contact: "À compléter (téléphone ou URL de contact de l’hébergeur)"
+    service: "Cloudflare Workers et Cloudflare Workers Static Assets",
+    company: "Cloudflare, Inc.",
+    address: "101 Townsend St, San Francisco, CA 94107, États-Unis",
+    website: "https://workers.cloudflare.com",
+    websiteLabel: "workers.cloudflare.com",
+    privacyUrl: "https://www.cloudflare.com/privacypolicy/"
   }
 } as const;

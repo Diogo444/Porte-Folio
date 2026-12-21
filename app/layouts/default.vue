@@ -11,7 +11,7 @@ const fixedBackgroundPages = new Set([
   "projects-slug",
   "parcours",
   "mentions-legales",
-  "confidentialite",
+  "politique-de-confidentialite",
   "accessibilite"
 ]);
 
