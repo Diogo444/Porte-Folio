@@ -8,30 +8,59 @@ defineProps<{ experiences: readonly Experience[] }>();
 </script>
 
 <template>
-  <ol class="timeline" role="list" aria-label="Expériences professionnelles">
-    <li v-for="(experience, index) in experiences" :key="experience.period">
-      <ProjectPanel class="experience-panel" :color="colors[index % colors.length]!" :stars="false">
-        <div class="experience">
-          <div class="experience__heading">
-            <h2>{{ experience.organization }} · {{ experience.contract }}</h2>
-            <p>{{ experience.period }}</p>
+  <div
+    class="timeline-scroll"
+    role="region"
+    aria-label="Expériences professionnelles"
+    tabindex="0"
+  >
+    <ol class="timeline" role="list">
+      <li v-for="(experience, index) in experiences" :key="experience.period">
+        <ProjectPanel class="experience-panel" :color="colors[index % colors.length]!" :stars="false">
+          <div class="experience">
+            <div class="experience__heading">
+              <h2>{{ experience.organization }} · {{ experience.contract }}</h2>
+              <p>{{ experience.period }}</p>
+            </div>
+            <p class="experience__role">{{ experience.role }} · {{ experience.city }}</p>
+            <p>{{ experience.description }}</p>
           </div>
-          <p class="experience__role">{{ experience.role }} · {{ experience.city }}</p>
-          <p>{{ experience.description }}</p>
-        </div>
-      </ProjectPanel>
-    </li>
-  </ol>
+        </ProjectPanel>
+      </li>
+    </ol>
+  </div>
 </template>
 
 <style scoped>
+.timeline-scroll {
+  min-width: 0;
+  max-height: 72svh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-color: var(--color-purple-200) var(--color-night-800);
+  border-radius: 0.5rem;
+}
+
+.timeline-scroll:not(:focus-visible) {
+  mask-image: linear-gradient(transparent, black 1rem, black calc(100% - 1rem), transparent);
+}
+
+@media (width >= 64rem) and (orientation: landscape) {
+  /* Seule la fiche de présentation détermine la hauteur de la ligne. */
+  .timeline-scroll {
+    contain: size;
+    max-height: none;
+  }
+}
+
 .timeline {
   --rail: clamp(2.5rem, 4.5vw, 4.75rem);
   --panel-cut: clamp(1rem, 3cqi, 1.25rem);
   position: relative;
   display: grid;
   gap: clamp(1rem, 1.25vw, 1.375rem);
-  padding-block: 0.75rem clamp(1.25rem, 1.8vw, 1.875rem);
+  padding-block: 1rem;
+  padding-right: 1rem;
 }
 
 .timeline::before {
@@ -56,7 +85,7 @@ li::before,
 li::after {
   position: absolute;
   content: "";
-  top: 42%;
+  top: 50%;
   left: calc(var(--rail) / 2);
   width: calc(var(--rail) / 2);
 }
