@@ -186,7 +186,7 @@ useHead({
     top: 1rem;
     align-self: start;
     justify-self: end;
-    width: min(133%, calc(100% + max(var(--layout-padding), (100vw - var(--layout-max-width)) / 2)));
+    width: min(133%, 100% + max(var(--layout-padding), (100vw - var(--layout-max-width)) / 2));
     height: auto;
     margin: 0;
     overflow: visible;
