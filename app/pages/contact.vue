@@ -35,7 +35,7 @@ useSeo(
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-content: start;
-  padding: 1rem var(--layout-padding) 2rem;
+  padding: 1rem var(--layout-padding);
   font-family: var(--font-sans);
 }
 

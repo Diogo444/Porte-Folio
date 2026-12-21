@@ -107,7 +107,7 @@ svg {
     gap: 0.5rem;
   }
 
-  .feedback {
+  .feedback:not(:empty) {
     position: static;
   }
 }
