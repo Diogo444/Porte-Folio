@@ -208,7 +208,8 @@ useHead({
 
   .project-article-page__guide {
     position: static;
-    align-self: end;
+    /* Garder Akari au même niveau quelle que soit la hauteur de la présentation. */
+    margin-block-start: clamp(8rem, 41dvh - 15.5rem, 14.5rem);
   }
 }
 </style>
