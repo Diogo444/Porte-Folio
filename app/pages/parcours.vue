@@ -7,7 +7,38 @@ import { experiences } from "~/data/experiences";
 const title = "Formation et expériences en développement web – Diogo Andrade";
 const description =
   "Développeur front-end à Besançon, je présente ma formation en BTS CIEL, mes stages chez Amphenol FCI et mes projets WordPress chez Wooplee.";
-useSeo(title, description);
+const url = useSeo(title, description);
+
+useHead({
+  script: [{
+    key: "parcours-structured-data",
+    type: "application/ld+json",
+    textContent: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      name: title,
+      description,
+      url,
+      inLanguage: "fr-FR",
+      mainEntity: {
+        "@type": "Person",
+        name: "Diogo Andrade",
+        jobTitle: "Développeur front-end",
+        url: new URL("/", url).href
+      },
+      mentions: {
+        "@type": "ItemList",
+        name: "Expériences professionnelles",
+        itemListElement: experiences.map((experience, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: `${experience.organization} · ${experience.contract} (${experience.period})`,
+          description: experience.description
+        }))
+      }
+    })
+  }]
+});
 </script>
 
 <template>
