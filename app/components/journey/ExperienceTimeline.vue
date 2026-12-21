@@ -42,6 +42,7 @@ function rotateGems(event: Event) {
   container-type: inline-size;
   min-width: 0;
   max-height: 72svh;
+  scroll-margin-block: 1rem;
   overflow-y: auto;
   overscroll-behavior-y: contain;
   scrollbar-width: none;
@@ -57,10 +58,10 @@ function rotateGems(event: Event) {
 }
 
 @media (width >= 64rem) and (orientation: landscape) {
-  /* Seule la fiche de présentation détermine la hauteur de la ligne. */
+  /* Suivre la hauteur du profil sans dépasser l’écran quand le texte grandit. */
   .timeline-scroll {
     contain: size;
-    max-height: none;
+    max-height: calc(100svh - 2rem);
   }
 }
 
