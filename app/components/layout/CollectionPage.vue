@@ -82,7 +82,7 @@ defineProps<{ title: string; description: string }>();
   align-items: flex-start;
   gap: clamp(0.3rem, 1vw, 0.75rem);
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 5vw, 6rem);
+  font-size: var(--collection-title-size, clamp(2.75rem, 5vw, 6rem));
   font-style: italic;
   font-weight: 700;
   line-height: var(--leading-display);

@@ -42,9 +42,9 @@ defineProps<{
 .skill-card {
   display: grid;
   grid-template-rows: auto 1fr auto;
-  gap: 0.6em;
+  gap: 0.45em;
   padding: clamp(1.5rem, 4.5cqi, 2rem) clamp(1.125rem, 7cqi, 3rem);
-  font-size: clamp(1rem, 3.3cqi, 1.375rem);
+  font-size: clamp(1rem, 3.12cqi, 1.375rem);
   line-height: 1.35;
   font-weight: 600;
   overflow-wrap: anywhere;

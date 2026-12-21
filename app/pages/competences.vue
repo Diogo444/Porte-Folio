@@ -76,6 +76,7 @@ const groups = [
 
 <style scoped>
 .skills-page {
+  --collection-title-size: clamp(2rem, min(10vw, 3vw + 1.5rem), 4.75rem);
   max-width: calc(78rem + 2 * var(--layout-padding));
 }
 </style>
