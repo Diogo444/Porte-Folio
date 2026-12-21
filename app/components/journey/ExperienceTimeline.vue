@@ -25,10 +25,10 @@ function rotateGems(event: Event) {
         <span class="gem" aria-hidden="true" />
         <ProjectPanel class="experience-panel" :color="colors[index % colors.length]!" :stars="false">
           <div class="experience">
-            <div class="experience__heading">
-              <h2>{{ experience.organization }} · {{ experience.contract }}</h2>
-              <p>{{ experience.period }}</p>
-            </div>
+            <h2 class="experience__heading">
+              <span class="experience__title">{{ experience.organization }} · {{ experience.contract }}</span>
+              <span class="experience__period">{{ experience.period }}</span>
+            </h2>
             <p>{{ experience.description }}</p>
           </div>
         </ProjectPanel>
@@ -162,15 +162,16 @@ li::before {
   flex-wrap: wrap;
   column-gap: 0.75em;
   font-family: var(--font-display);
+  font-weight: 600;
 }
 
-h2 {
+.experience__title {
   font-size: 1.9em;
   font-weight: 700;
   line-height: 1.05;
 }
 
-.experience__heading p {
+.experience__period {
   font-style: italic;
   font-size: 1.25em;
   line-height: 1.15;
@@ -186,7 +187,7 @@ h2 {
     align-items: start;
   }
 
-  h2 {
+  .experience__title {
     font-size: 1.6em;
   }
 }
@@ -202,7 +203,7 @@ h2 {
     padding: 0.75em 6cqi;
   }
 
-  h2, .experience__heading p {
+  .experience__title, .experience__period {
     font-size: 1.125em;
   }
 
