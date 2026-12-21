@@ -127,6 +127,14 @@ function closeContents(event: MouseEvent) {
   outline-offset: 0.35rem;
 }
 
+@media (height < 25rem) {
+  .article-body {
+    --reading-height: clamp(9rem, 100dvh - 7rem, 16rem);
+    gap: 0.75rem;
+    padding-block: 1rem;
+  }
+}
+
 @media (width >= 75rem) and (height >= 44rem) and (orientation: landscape) {
   .article-body {
     --reading-height: clamp(18rem, 41dvh, 30rem);
