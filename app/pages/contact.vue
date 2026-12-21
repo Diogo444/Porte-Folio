@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import SectionPage from "~/components/layout/SectionPage.vue";
+import ContactPanel from "~/components/contact/ContactPanel.vue";
+import PageHeading from "~/components/layout/PageHeading.vue";
 
 useSeo(
   "Contacter Diogo Andrade – Développeur front-end",
@@ -8,11 +9,119 @@ useSeo(
 </script>
 
 <template>
-  <SectionPage title="Me contacter">
-    <p>
-      Vous souhaitez me parler d’un projet web ou d’une opportunité
-      professionnelle ? Écrivez-moi en quelques mots ce que vous avez en tête.
-    </p>
-    <a href="mailto:contact@diogo-andrade.org">contact@diogo-andrade.org</a>
-  </SectionPage>
+  <div class="contact-page">
+    <PageHeading
+      class="contact-heading"
+      title="Me contacter"
+      description="Un projet, une question ou une opportunité ?"
+    />
+    <img
+      class="contact-akari"
+      src="/illustrations/akari/akari-contact.webp"
+      width="1536"
+      height="1024"
+      alt=""
+      fetchpriority="high"
+      decoding="async"
+    >
+    <ContactPanel class="contact-details" />
+  </div>
 </template>
+
+<style scoped>
+.contact-page {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  padding: 1rem var(--layout-padding) 2rem;
+  font-family: var(--font-sans);
+}
+
+.contact-heading {
+  --collection-title-size: clamp(2.25rem, 11vw, 5rem);
+  text-align: center;
+  min-width: 0;
+}
+
+.contact-heading :deep(.collection-title) {
+  align-items: center;
+  gap: 0.32em;
+  line-height: 0.95;
+  letter-spacing: var(--tracking-display);
+}
+
+.contact-heading :deep(.collection-title__star) {
+  font-size: 0.55em;
+}
+
+.contact-heading :deep(.collection-description) {
+  margin-top: 0.15em;
+  font: 600 clamp(1.125rem, 2vw, 2.125rem) / 1.25 var(--font-sans);
+  color: var(--color-moonlight);
+}
+
+.contact-akari {
+  width: min(94%, 27rem);
+  margin-top: 0.75rem;
+  align-self: end;
+  pointer-events: none;
+  user-select: none;
+}
+
+.contact-details {
+  width: min(100%, 37.5rem);
+}
+
+@container (width < 16rem) {
+  .contact-heading {
+    --collection-title-size: min(2rem, 21cqi);
+  }
+
+  .contact-heading :deep(.collection-title__star) {
+    display: none;
+  }
+}
+
+@media (width >= 64rem) and (orientation: landscape) {
+  .contact-page {
+    grid-template-columns: 46.4% minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    row-gap: 2.4dvh;
+    /* Le garde-corps du décor se situe à 80 % de la hauteur de l’écran. */
+    padding: 1dvh 0 max(1rem, 20dvh - 3rem);
+    align-items: start;
+  }
+
+  .contact-heading {
+    --collection-title-size: clamp(4rem, min(6.25vw, 11dvh), 7rem);
+    grid-column: 1 / -1;
+    max-width: 74%;
+  }
+
+  .contact-heading :deep(.collection-description) {
+    margin-top: 0;
+  }
+
+  .contact-akari {
+    justify-self: end;
+    width: min(93%, 78dvh, 54rem);
+    margin-top: 0;
+    translate: 4% 2%;
+  }
+
+  .contact-details {
+    place-self: center start;
+    margin-bottom: 4.5dvh;
+    width: clamp(28rem, min(38vw, 63.5dvh), 42rem);
+    max-width: 96%;
+  }
+}
+
+@media (forced-colors: active) {
+  .contact-page {
+    background: Canvas;
+  }
+}
+</style>
