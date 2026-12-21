@@ -1,11 +1,35 @@
 <script setup lang="ts">
 import ContactPanel from "~/components/contact/ContactPanel.vue";
 import PageHeading from "~/components/layout/PageHeading.vue";
+import { email, profiles } from "~/data/contact";
 
-useSeo(
-  "Contacter Diogo Andrade – Développeur front-end",
-  "Échangeons sur votre projet web, l’accessibilité de vos interfaces ou une opportunité de développement front-end à Besançon."
-);
+const title = "Contacter Diogo Andrade – Développeur front-end";
+const description =
+  "Un projet web ou une opportunité ? Contactez Diogo Andrade, développeur front-end à Besançon, par e-mail ou retrouvez-le sur LinkedIn et GitHub.";
+const url = useSeo(title, description);
+
+useHead({
+  script: [{
+    key: "contact-structured-data",
+    type: "application/ld+json",
+    textContent: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      name: title,
+      description,
+      url,
+      inLanguage: "fr-FR",
+      mainEntity: {
+        "@type": "Person",
+        name: "Diogo Andrade",
+        jobTitle: "Développeur front-end",
+        url: new URL("/", url).href,
+        email,
+        sameAs: Object.values(profiles)
+      }
+    })
+  }]
+});
 </script>
 
 <template>
