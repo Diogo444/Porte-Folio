@@ -110,6 +110,14 @@ useHead({
   width: min(100%, 37.5rem);
 }
 
+/* Garder deux lignes équilibrées pendant le chargement de Nunito Sans. */
+@container (width < 27rem) {
+  .contact-heading :deep(.collection-description) {
+    max-width: 18em;
+    margin-inline: auto;
+  }
+}
+
 @container (width < 16rem) {
   .contact-heading {
     --collection-title-size: min(2rem, 21cqi);

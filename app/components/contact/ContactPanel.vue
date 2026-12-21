@@ -118,7 +118,8 @@ h2 {
 
 .profiles .profile-link {
   min-height: max(2.75rem, 10cqi);
-  padding: 0.25em 0.75em;
+  gap: 0.5em;
+  padding: 0.25em 0.4em;
   border-radius: 0.55em;
   border-color: var(--color-purple-50);
   background: var(--color-night-800);
