@@ -4,10 +4,10 @@ import JourneyProfile from "~/components/journey/JourneyProfile.vue";
 import ExperienceTimeline from "~/components/journey/ExperienceTimeline.vue";
 import { experiences } from "~/data/experiences";
 
-useSeo(
-  "Formation et expériences – Diogo Andrade",
-  "Mon parcours à Besançon en BTS CIEL, option informatique et réseaux, et mes expériences en développement web avec Angular et WordPress."
-);
+const title = "Formation et expériences en développement web – Diogo Andrade";
+const description =
+  "Développeur front-end à Besançon, je présente ma formation en BTS CIEL, mes stages chez Amphenol FCI et mes projets WordPress chez Wooplee.";
+useSeo(title, description);
 </script>
 
 <template>
