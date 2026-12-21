@@ -124,6 +124,9 @@ useHead({
   align-items: center;
   gap: 0.5rem;
   min-height: 2.75rem;
+  padding-inline: 0.875rem;
+  border-radius: 2rem;
+  background: rgb(21 20 57 / 92%);
   color: var(--color-moonlight);
   text-decoration: underline;
   text-underline-offset: 0.2em;
