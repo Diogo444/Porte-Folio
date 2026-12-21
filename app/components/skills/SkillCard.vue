@@ -72,6 +72,13 @@ h2 svg {
   height: 1.2em;
 }
 
+h2 .lucide-person-standing {
+  padding: 0.1em;
+  border: 0.065em solid currentColor;
+  border-radius: 50%;
+  stroke-width: 2;
+}
+
 ul {
   display: flex;
   justify-content: space-between;
