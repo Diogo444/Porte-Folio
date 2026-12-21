@@ -133,7 +133,7 @@ useHead({
     grid-template-columns: minmax(0, 1fr) clamp(min(22rem, 62vw), 55vw, 29rem);
     align-items: center;
     gap: 0.65rem;
-    padding: 0.6rem 3vw 1rem;
+    padding: 0.6rem var(--layout-padding) 1rem;
   }
 
   .contact-heading {
@@ -145,6 +145,18 @@ useHead({
     align-self: center;
     width: 100%;
     margin-top: 0;
+  }
+
+  /* Laisser toute la largeur à la carte quand le texte est agrandi. */
+  @container (width < 26rem) {
+    .contact-akari {
+      grid-column: 1 / -1;
+      width: 40vw;
+    }
+
+    .contact-details {
+      grid-column: 1 / -1;
+    }
   }
 }
 
