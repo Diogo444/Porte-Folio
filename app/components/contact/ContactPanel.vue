@@ -49,7 +49,7 @@ import { email, profiles } from "~/data/contact";
 .contact-panel.project-panel {
   --glass: #221d5c;
   --light: #b68bff;
-  --panel-star-size: clamp(1.5rem, 6cqi, 2.5rem);
+  --panel-star-size: clamp(1.5rem, 6cqi, 4.5rem);
 }
 
 .contact-card {
@@ -60,7 +60,7 @@ import { email, profiles } from "~/data/contact";
   padding: 3cqi 5cqi 7.5cqi;
   text-align: center;
   overflow-wrap: anywhere;
-  font-size: clamp(1rem, 4.5cqi, 1.875rem);
+  font-size: clamp(1rem, 4.5cqi, 3.375rem);
   line-height: 1.25;
   text-shadow: 0 1px 3px var(--color-night-950);
 }

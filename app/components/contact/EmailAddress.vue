@@ -64,8 +64,8 @@ button {
   display: grid;
   place-items: center;
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: max(44px, 1.25em);
+  height: max(44px, 1.25em);
   margin-block: -0.3em;
   border-radius: 0.35em;
 }
@@ -75,7 +75,7 @@ button:hover, button:focus-visible {
 }
 
 svg {
-  width: clamp(1.375rem, 1em, 36px);
+  width: max(1.375rem, 1em);
   height: auto;
 }
 

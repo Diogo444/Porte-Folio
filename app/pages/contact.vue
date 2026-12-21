@@ -82,7 +82,7 @@ useHead({
 
 .contact-heading :deep(.collection-description) {
   margin-top: 0.15em;
-  font: 600 clamp(1.125rem, 2vw, 2.125rem) / 1.25 var(--font-sans);
+  font: 600 clamp(1.125rem, 2vw, 4rem) / 1.25 var(--font-sans);
   color: var(--color-moonlight);
 }
 
@@ -139,7 +139,7 @@ useHead({
   }
 
   .contact-heading {
-    --collection-title-size: clamp(4rem, min(6.25vw, 11dvh), 7rem);
+    --collection-title-size: clamp(4rem, min(6.25vw, 11dvh), 13rem);
     grid-column: 1 / -1;
     max-width: 74%;
   }
@@ -150,7 +150,7 @@ useHead({
 
   .contact-akari {
     justify-self: end;
-    width: min(93%, 78dvh, 54rem);
+    width: min(93%, 78dvh, 96rem);
     margin-top: 0;
     translate: 4% 2%;
   }
@@ -158,7 +158,7 @@ useHead({
   .contact-details {
     place-self: center start;
     margin-bottom: 4.5dvh;
-    width: clamp(28rem, min(38vw, 63.5dvh), 42rem);
+    width: clamp(28rem, min(38vw, 63.5dvh), 75rem);
     max-width: 96%;
   }
 }
