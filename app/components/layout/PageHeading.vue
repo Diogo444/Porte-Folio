@@ -58,6 +58,7 @@ defineProps<{ title: string; description: string; titleId?: string }>();
 }
 
 .collection-title__star {
+  font-family: system-ui, sans-serif;
   flex-shrink: 0;
   font-size: 0.38em;
   font-style: normal;
