@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Download, GraduationCap } from "lucide-vue-next";
+import MagicDivider from "~/components/ui/MagicDivider.vue";
 import MagicButton from "~/components/ui/MagicButton.vue";
 import ProjectPanel from "~/components/ui/ProjectPanel.vue";
 </script>
@@ -13,7 +14,7 @@ import ProjectPanel from "~/components/ui/ProjectPanel.vue";
         interfaces au clavier et avec un lecteur d’écran.
       </p>
 
-      <div class="divider" aria-hidden="true">✦</div>
+      <MagicDivider />
 
       <h2>
         <GraduationCap aria-hidden="true" :stroke-width="1.5" />
@@ -67,30 +68,6 @@ svg {
   width: 1.25em;
   height: auto;
   filter: drop-shadow(0 0 0.1em var(--color-purple-400));
-}
-
-.divider {
-  display: flex;
-  align-items: center;
-  gap: 0.4em;
-  margin-inline: 5%;
-  font-size: 2em;
-  line-height: 0.7;
-  filter: drop-shadow(0 0 0.15em var(--color-pink-400));
-}
-
-.divider::before,
-.divider::after {
-  content: "";
-  flex: 1;
-  height: 0.15em;
-  background:
-    radial-gradient(circle closest-side, currentColor 80%, transparent) right / 0.15em 100% no-repeat,
-    linear-gradient(90deg, transparent, currentColor) left center / calc(100% - 0.4em) 2px no-repeat;
-}
-
-.divider::after {
-  transform: scaleX(-1);
 }
 
 strong {
