@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { CodeXml, Database, FileCheck2, Keyboard, PersonStanding, Server } from "lucide-vue-next";
 import {
-  siAngular, siCaddy, siDocker, siGithubactions, siMysql,
+  siAngular, siCaddy, siDocker, siGithubactions,
   siNestjs, siNodedotjs, siTypescript, siVuedotjs
 } from "simple-icons";
 import CollectionPage from "~/components/layout/CollectionPage.vue";
+import MysqlIcon from "~/components/skills/MysqlIcon.vue";
 import NvdaIcon from "~/components/skills/NvdaIcon.vue";
 import SkillCard from "~/components/skills/SkillCard.vue";
 
@@ -44,7 +45,7 @@ const groups = [
     skills: [
       { label: "Node.js", logo: siNodedotjs, color: "#a6e826" },
       { label: "NestJS", logo: siNestjs, color: "#ff315d" },
-      { label: "MySQL", logo: siMysql, color: "currentColor" }
+      { label: "MySQL", icon: MysqlIcon }
     ]
   },
   {
