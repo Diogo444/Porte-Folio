@@ -9,10 +9,10 @@ import MysqlIcon from "~/components/skills/MysqlIcon.vue";
 import NvdaIcon from "~/components/skills/NvdaIcon.vue";
 import SkillCard from "~/components/skills/SkillCard.vue";
 
-useSeo(
-  "Compétences en développement web – Diogo Andrade",
-  "Je crée des interfaces avec Angular, Vue.js et TypeScript, teste leur accessibilité avec NVDA, développe des API Node.js et automatise le déploiement avec Docker."
-);
+const title = "Compétences en développement web – Diogo Andrade";
+const description =
+  "Interfaces Angular et Vue.js, accessibilité au clavier et avec NVDA, API Node.js et déploiement avec Docker et GitHub Actions.";
+const url = useSeo(title, description);
 
 const groups = [
   {
@@ -60,6 +60,29 @@ const groups = [
     ]
   }
 ] as const;
+
+useHead({
+  script: [{
+    type: "application/ld+json",
+    textContent: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: title,
+      description,
+      url,
+      inLanguage: "fr-FR",
+      author: {
+        "@type": "Person",
+        name: "Diogo Andrade",
+        url: new URL("/", url).href,
+        knowsAbout: groups.flatMap(group => [
+          group.title,
+          ...group.skills.map(skill => skill.label)
+        ])
+      }
+    })
+  }]
+});
 </script>
 
 <template>
