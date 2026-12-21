@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ChevronDown, ChevronUp } from "lucide-vue-next";
 import ProjectPanel from "~/components/ui/ProjectPanel.vue";
 import type { Experience } from "~/data/experiences";
 
@@ -6,38 +7,133 @@ const colors = ["pink", "blue", "cyan", "gold"] as const;
 
 defineProps<{ experiences: readonly Experience[] }>();
 
-function rotateGems(event: Event) {
-  const scroller = event.currentTarget as HTMLElement;
-  scroller.style.setProperty("--gem-rotation", `${scroller.scrollTop * 0.4}deg`);
+const timelineId = useId();
+const viewport = useTemplateRef("viewport");
+const list = useTemplateRef("list");
+const canScrollUp = ref(false);
+const canScrollDown = ref(false);
+let observer: ResizeObserver;
+
+function updateScroll() {
+  const area = viewport.value;
+  if (!area) return;
+
+  const { scrollTop, scrollHeight, clientHeight } = area;
+  canScrollUp.value = scrollTop > 1;
+  canScrollDown.value = scrollTop + clientHeight < scrollHeight - 1;
+  area.style.setProperty("--gem-rotation", `${scrollTop * 0.4}deg`);
 }
+
+function scrollPage(direction: -1 | 1) {
+  const area = viewport.value;
+  if (!area) return;
+  // Conserver un peu de la carte précédente pour faciliter la reprise de lecture.
+  area.scrollBy({ top: direction * area.clientHeight * 0.8 });
+}
+
+onMounted(() => {
+  observer = new ResizeObserver(() => requestAnimationFrame(updateScroll));
+  observer.observe(viewport.value!);
+  observer.observe(list.value!);
+});
+
+onBeforeUnmount(() => observer.disconnect());
 </script>
 
 <template>
-  <div
-    class="timeline-scroll"
-    role="region"
-    aria-label="Expériences professionnelles"
-    tabindex="0"
-    @scroll.passive="rotateGems"
-  >
-    <ol class="timeline" role="list">
-      <li v-for="(experience, index) in experiences" :key="experience.period">
-        <span class="gem" aria-hidden="true" />
-        <ProjectPanel class="experience-panel" :color="colors[index % colors.length]!" :stars="false">
-          <div class="experience">
-            <h2 class="experience__heading">
-              <span class="experience__title">{{ experience.organization }} · {{ experience.contract }}</span>
-              <span class="experience__period">{{ experience.period }}</span>
-            </h2>
-            <p>{{ experience.description }}</p>
-          </div>
-        </ProjectPanel>
-      </li>
-    </ol>
+  <div class="timeline-viewer">
+    <div
+      :id="timelineId"
+      ref="viewport"
+      class="timeline-scroll"
+      role="region"
+      aria-label="Expériences professionnelles"
+      tabindex="0"
+      @scroll.passive="updateScroll"
+    >
+      <ol ref="list" class="timeline" role="list">
+        <li v-for="(experience, index) in experiences" :key="experience.period">
+          <span class="gem" aria-hidden="true" />
+          <ProjectPanel class="experience-panel" :color="colors[index % colors.length]!" :stars="false">
+            <div class="experience">
+              <h2 class="experience__heading">
+                <span class="experience__title">{{ experience.organization }} · {{ experience.contract }}</span>
+                <span class="experience__period">{{ experience.period }}</span>
+              </h2>
+              <p>{{ experience.description }}</p>
+            </div>
+          </ProjectPanel>
+        </li>
+      </ol>
+    </div>
+
+    <div v-if="canScrollUp || canScrollDown" class="timeline-controls">
+      <button
+        type="button"
+        :aria-controls="timelineId"
+        :aria-disabled="!canScrollUp"
+        aria-label="Afficher les expériences plus récentes"
+        @click="canScrollUp && scrollPage(-1)"
+      >
+        <ChevronUp aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        :aria-controls="timelineId"
+        :aria-disabled="!canScrollDown"
+        aria-label="Afficher les expériences plus anciennes"
+        @click="canScrollDown && scrollPage(1)"
+      >
+        <ChevronDown aria-hidden="true" />
+      </button>
+    </div>
   </div>
 </template>
 
 <style scoped>
+.timeline-viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.timeline-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.timeline-controls button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--color-purple-50);
+  border-radius: 50%;
+  color: var(--color-moonlight);
+  background: var(--color-purple-800);
+  box-shadow: var(--navbar-active-glow);
+}
+
+.timeline-controls button[aria-disabled="true"] {
+  cursor: default;
+  background: var(--color-night-800);
+  color: var(--color-night-50);
+  border-color: currentColor;
+  box-shadow: none;
+}
+
+.timeline-controls button[aria-disabled="false"]:hover {
+  background: var(--color-purple-600);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .timeline-scroll {
+    scroll-behavior: smooth;
+  }
+}
+
 .timeline-scroll {
   container-type: inline-size;
   min-width: 0;
@@ -59,9 +155,19 @@ function rotateGems(event: Event) {
 
 @media (width >= 64rem) and (orientation: landscape) {
   /* Suivre la hauteur du profil sans dépasser l’écran quand le texte grandit. */
+  .timeline-viewer {
+    max-height: calc(100svh - 2rem);
+    grid-template-columns: minmax(0, 1fr) 2.75rem;
+    margin-right: calc(0.5rem - var(--layout-padding));
+  }
+
+  .timeline-controls {
+    flex-direction: column;
+  }
+
   .timeline-scroll {
     contain: size;
-    max-height: calc(100svh - 2rem);
+    max-height: none;
   }
 }
 
@@ -177,7 +283,7 @@ li::before {
   line-height: 1.15;
 }
 
-@container (width < 32rem) {
+@container (width < 30rem) {
   .experience {
     padding: 1em max(1.25rem, 6cqi);
   }
