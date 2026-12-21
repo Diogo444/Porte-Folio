@@ -76,4 +76,10 @@ useSeo(
     padding-right: 1%;
   }
 }
+
+@media (forced-colors: active) {
+  .journey-page.collection-page {
+    background: Canvas;
+  }
+}
 </style>

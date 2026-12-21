@@ -119,13 +119,29 @@ onBeforeUnmount(() => observer.disconnect());
 .timeline-controls button[aria-disabled="true"] {
   cursor: default;
   background: var(--color-night-800);
-  color: var(--color-night-50);
+  color: var(--color-blue-200);
   border-color: currentColor;
   box-shadow: none;
 }
 
 .timeline-controls button[aria-disabled="false"]:hover {
   background: var(--color-purple-600);
+}
+
+/* Doubler le contour clair du focus sur les zones lumineuses du décor. */
+.timeline-controls button:focus-visible,
+.timeline-scroll:focus-visible {
+  box-shadow: 0 0 0 9px var(--color-night-950);
+}
+
+@media (forced-colors: active) {
+  .timeline-controls button[aria-disabled="true"] {
+    color: GrayText;
+  }
+
+  .timeline .experience-panel {
+    border: 1px solid CanvasText;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -245,8 +261,11 @@ li::before {
   }
 }
 
-.timeline .experience-panel {
-  --panel-fill: color-mix(in srgb, var(--glass) 88%, var(--light));
+/* Garder le fond sombre quand le texte approche des bords lumineux. */
+@container (width >= 24rem) {
+  .timeline .experience-panel {
+    --panel-fill: color-mix(in srgb, var(--glass) 88%, var(--light));
+  }
 }
 
 .experience {
@@ -306,7 +325,7 @@ li::before {
   }
 
   .experience {
-    padding: 0.75em 6cqi;
+    padding: 0.75em max(16px, 6cqi);
   }
 
   .experience__title, .experience__period {
