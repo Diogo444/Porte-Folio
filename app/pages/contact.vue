@@ -58,7 +58,7 @@ useHead({
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  align-content: start;
+  align-content: center;
   padding: 1rem var(--layout-padding);
   font-family: var(--font-sans);
 }
@@ -108,13 +108,33 @@ useHead({
   }
 }
 
+@media (34rem <= width < 64rem) and (orientation: landscape) {
+  .contact-page {
+    grid-template-columns: minmax(0, 1fr) clamp(min(22rem, 62vw), 55vw, 29rem);
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.6rem 3vw 1rem;
+  }
+
+  .contact-heading {
+    --collection-title-size: clamp(2.25rem, 9dvh, 4rem);
+    grid-column: 1 / -1;
+  }
+
+  .contact-akari {
+    align-self: center;
+    width: 100%;
+    margin-top: 0;
+  }
+}
+
 @media (width >= 64rem) and (orientation: landscape) {
   .contact-page {
     grid-template-columns: 46.4% minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     row-gap: 2.4dvh;
     /* Le garde-corps du décor se situe à 80 % de la hauteur de l’écran. */
-    padding: 1dvh 0 max(1rem, 20dvh - 3rem);
+    padding: 1dvh 0 max(1rem, min(20dvh - 3rem, 100dvh - 35rem));
     align-items: start;
   }
 
