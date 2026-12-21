@@ -24,9 +24,11 @@ defineProps<{ title: string; description: string }>();
       <MagicalCrystal compact class="collection-crystal" />
     </section>
 
-    <ul class="collection-grid" role="list">
-      <slot />
-    </ul>
+    <slot name="content">
+      <ul class="collection-grid" role="list">
+        <slot />
+      </ul>
+    </slot>
   </div>
 </template>
 

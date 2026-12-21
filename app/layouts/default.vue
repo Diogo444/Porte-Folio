@@ -5,6 +5,7 @@ import FantasyBackground from "~/components/scenery/FantasyBackground.vue";
 
 const route = useRoute();
 const main = useTemplateRef("main");
+const fixedBackgroundPages = new Set(["competences", "projets", "projects-slug", "parcours"]);
 
 watch(() => route.path, () => {
   if (!route.hash) main.value?.focus({ preventScroll: true });
@@ -13,7 +14,7 @@ watch(() => route.path, () => {
 
 <template>
   <div class="app-layout">
-    <FantasyBackground :fixed="route.name === 'competences' || route.name === 'projets' || route.name === 'projects-slug'" />
+    <FantasyBackground :fixed="fixedBackgroundPages.has(String(route.name))" />
     <a href="#main-content" class="skip-link">
       Aller au contenu principal
     </a>

@@ -4,7 +4,7 @@ import type { Project } from "~/data/projects";
 withDefaults(defineProps<{
   color: Project["color"];
   as?: "div" | "article" | "header" | "section";
-  stars?: boolean;
+  stars?: boolean | "corners";
   deep?: boolean;
 }>(), {
   as: "div",
@@ -15,8 +15,14 @@ withDefaults(defineProps<{
 <template>
   <component :is="as" class="project-panel" :class="[`project-panel--${color}`, { 'project-panel--deep': deep }]">
     <div class="project-panel__frame" aria-hidden="true" />
-    <span v-if="stars" class="project-panel__star project-panel__star--top" aria-hidden="true">✦</span>
-    <span v-if="stars" class="project-panel__star project-panel__star--bottom" aria-hidden="true">✦</span>
+    <template v-if="stars">
+      <span class="project-panel__stars project-panel__stars--top" aria-hidden="true">
+        ✦<span v-if="stars === 'corners'">✦</span>
+      </span>
+      <span class="project-panel__stars project-panel__stars--bottom" aria-hidden="true">
+        ✦<span v-if="stars === 'corners'">✦</span>
+      </span>
+    </template>
     <slot />
   </component>
 </template>
@@ -69,7 +75,7 @@ withDefaults(defineProps<{
 }
 
 .project-panel__frame {
-  --cut: clamp(1rem, 4cqi, 2rem);
+  --cut: var(--panel-cut, clamp(1rem, 4cqi, 2rem));
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -103,22 +109,24 @@ withDefaults(defineProps<{
   box-shadow: inset 0 0 20px color-mix(in srgb, var(--light) 55%, transparent);
 }
 
-.project-panel__star {
+.project-panel__stars {
   position: absolute;
+  inset-inline: clamp(1rem, 4cqi, 2rem);
+  display: flex;
+  justify-content: space-between;
   color: var(--color-gold-50);
-  font-size: clamp(1.125rem, 3.8cqi, 1.75rem);
+  font-size: var(--panel-star-size, clamp(1.125rem, 3.8cqi, 1.75rem));
   line-height: 1;
   text-shadow: 0 0 8px var(--light), 0 0 13px var(--color-gold-400);
   pointer-events: none;
 }
 
-.project-panel__star--top {
+.project-panel__stars--top {
   inset-block-start: 0.45rem;
-  inset-inline-start: clamp(1rem, 4cqi, 2rem);
 }
 
-.project-panel__star--bottom {
+.project-panel__stars--bottom {
   inset-block-end: 0.45rem;
-  inset-inline-end: clamp(1rem, 4cqi, 2rem);
+  flex-direction: row-reverse;
 }
 </style>
