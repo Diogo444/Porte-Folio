@@ -21,7 +21,7 @@ const groups = [
     color: "pink",
     icon: CodeXml,
     skills: [
-      { label: "Angular", logo: siAngular, color: "#ff285d" },
+      { label: "Angular", logo: siAngular, color: "#ff607c" },
       { label: "Vue.js", logo: siVuedotjs, color: "#42d392" },
       { label: "TypeScript", logo: siTypescript, color: "#48baff" }
     ]
