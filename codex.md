@@ -65,3 +65,11 @@ Ces constats concernent le site actuellement en ligne et son bandeau de cookies,
 - Une bonne note automatisée ne certifie pas la conformité RGAA ou WCAG. Les essais manuels indiqués ci-dessus restent nécessaires.
 - Le site public et la refonte du dépôt ne partagent pas les mêmes pages. Traiter séparément les constats de production et ceux de la refonte.
 - Rapport illustré complet : [Audit-portfolio-2026-12-21.html](</home/diogo/Documents/Audit-portfolio-2026-12-21.html>).
+
+## Contrôles effectués le 22 décembre 2026
+
+- `pnpm typecheck` et `pnpm generate` passent après les changements. Les 12 URL du sitemap ont un fichier généré et une balise canonique concordante.
+- Sur le site public, `/a-propos/` et `/technologies/` répondent en redirection permanente; les deux pages légales et les quatre anciennes fiches `/projects/.../` répondent en 200. Les URL sans barre oblique finale contrôlées redirigent vers leur forme canonique. Une adresse de projet inconnue répond en 404.
+- Les deux fichiers JS mentionnés dans l’audit ont répondu deux fois en 200 pendant ce contrôle. Cela ne permet pas de diagnostiquer les 503 intermittents.
+- Les pages légales publiques servent un HTML initial rendu côté serveur. Aucun bandeau cookies n’a été trouvé dans le HTML public contrôlé.
+- Restent à faire : essais clavier et visuels aux tailles et agrandissements demandés, contrastes manuels, NVDA/VoiceOver et appareils physiques; mesures Lighthouse avant/après et données réelles Web Vitals; contrôles après déploiement du nouveau build; diagnostics répétés des 503 et des éventuels écarts d’hydratation.
