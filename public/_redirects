@@ -3,3 +3,16 @@
 /a-propos/ /parcours/ 301
 /technologies /competences/ 301
 /technologies/ /competences/ 301
+
+# URL canoniques : toujours conserver la barre oblique finale (hors accueil).
+/projets /projets/ 301
+/competences /competences/ 301
+/parcours /parcours/ 301
+/contact /contact/ 301
+/accessibilite /accessibilite/ 301
+/mentions-legales /mentions-legales/ 301
+/politique-de-confidentialite /politique-de-confidentialite/ 301
+/projects/ginku /projects/ginku/ 301
+/projects/miam-dv /projects/miam-dv/ 301
+/projects/coursfinder /projects/coursfinder/ 301
+/projects/qrela /projects/qrela/ 301
