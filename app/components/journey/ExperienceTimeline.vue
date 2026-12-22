@@ -47,7 +47,7 @@ onBeforeUnmount(() => observer.disconnect());
       ref="viewport"
       class="timeline-scroll"
       role="region"
-      aria-label="Expériences professionnelles"
+      aria-label="Expériences professionnelles, zone défilante"
       tabindex="0"
       @scroll.passive="updateScroll"
     >
@@ -157,12 +157,19 @@ onBeforeUnmount(() => observer.disconnect());
   scroll-margin-block: 1rem;
   overflow-y: auto;
   overscroll-behavior-y: contain;
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-purple-200) var(--color-night-950);
   border-radius: 0.5rem;
 }
 
 .timeline-scroll::-webkit-scrollbar {
-  display: none;
+  width: 0.5rem;
+}
+
+.timeline-scroll::-webkit-scrollbar-thumb {
+  border: 1px solid var(--color-night-950);
+  border-radius: 999px;
+  background: var(--color-purple-200);
 }
 
 .timeline-scroll:not(:focus-visible) {

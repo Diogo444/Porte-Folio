@@ -9,7 +9,7 @@ export const sections = {
   development: { id: "developpement", label: "Développement", title: "Construire l’interface en JavaScript vanilla" },
   deployment: { id: "mise-en-ligne", label: "Mise en ligne", title: "Un outil déployé et mis à jour automatiquement" },
   learnings: { id: "bilan", label: "Bilan", title: "Ce que je retiens de Qrela" },
-  discover: { id: "creer-un-qr-code", label: "À vous de créer", title: "Créer votre QR code avec Qrela" },
+  discover: { id: "creer-un-qr-code", label: "À toi de créer", title: "Créer ton QR code avec Qrela" },
 } satisfies Record<string, ArticleSection>;
 </script>
 
@@ -142,7 +142,7 @@ import MagicButton from "~/components/ui/MagicButton.vue";
   </ProjectArticleSection>
 
   <ProjectArticleSection :section="sections.discover">
-    <p>L’outil est disponible gratuitement, sans inscription et directement depuis votre navigateur.</p>
+    <p>L’outil est disponible gratuitement, sans inscription et directement depuis ton navigateur.</p>
     <div class="article-actions">
       <MagicButton to="https://qrela.diogo-andrade.org/">Essayer Qrela</MagicButton>
       <MagicButton to="/projets/" internal variant="secondary">Voir mes autres projets</MagicButton>
