@@ -59,7 +59,7 @@ useHead({
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Accueil", item: new URL("/", url).href },
-            { "@type": "ListItem", position: 2, name: "Projets", item: new URL("/projets", url).href },
+            { "@type": "ListItem", position: 2, name: "Projets", item: new URL("/projets/", url).href },
             { "@type": "ListItem", position: 3, name: project.title, item: url }
           ]
         }
@@ -71,7 +71,7 @@ useHead({
 
 <template>
   <article class="project-article-page" aria-labelledby="project-title">
-    <NuxtLink to="/projets" prefetch-on="interaction" class="project-article-page__back">
+    <NuxtLink to="/projets/" prefetch-on="interaction" class="project-article-page__back">
       <ArrowLeft :size="18" aria-hidden="true" />
       Tous les projets
     </NuxtLink>

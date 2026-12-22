@@ -3,7 +3,7 @@ import { ArrowUp } from "lucide-vue-next";
 import { legalLinks, siteIdentity } from "~/data/legal";
 
 const route = useRoute();
-const currentPath = computed(() => route.path.replace(/\/+$/, "") || "/");
+const currentPath = computed(() => route.path.replace(/\/+$/, "") + "/");
 const currentYear = new Date().getFullYear();
 
 function scrollToTop() {

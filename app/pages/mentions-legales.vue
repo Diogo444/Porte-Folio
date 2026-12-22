@@ -138,7 +138,7 @@ useHead({
       <h2 id="donnees-personnelles">Protection des données personnelles</h2>
       <p>
         La collecte et le traitement des données personnelles sont régis par la
-        <NuxtLink to="/politique-de-confidentialite" prefetch-on="interaction">
+        <NuxtLink to="/politique-de-confidentialite/" prefetch-on="interaction">
           Politique de confidentialité
         </NuxtLink>,
         conformément au Règlement Général sur la Protection des Données (RGPD).
@@ -153,7 +153,7 @@ useHead({
           <strong>E-mail :</strong>{{ ' ' }}<a :href="`mailto:${siteIdentity.email}`">{{ siteIdentity.email }}</a>
         </li>
         <li>
-          <strong>Page de contact :</strong>{{ ' ' }}<NuxtLink to="/contact" prefetch-on="interaction">diogo-andrade.org/contact</NuxtLink>
+          <strong>Page de contact :</strong>{{ ' ' }}<NuxtLink to="/contact/" prefetch-on="interaction">diogo-andrade.org/contact</NuxtLink>
         </li>
         <li>
           <strong>LinkedIn :</strong>{{ ' ' }}<a :href="siteIdentity.profiles.LinkedIn" target="_blank" rel="noopener noreferrer">

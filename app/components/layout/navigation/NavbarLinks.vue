@@ -5,7 +5,7 @@ import { sections } from "~/data/navigation";
 defineEmits<{ navigate: [] }>();
 
 const route = useRoute();
-const currentPath = computed(() => route.path.replace(/\/+$/, "") || "/");
+const currentPath = computed(() => route.path.replace(/\/+$/, "") + "/");
 const links = [{ label: "Accueil", to: "/", icon: House }, ...sections];
 </script>
 
@@ -17,8 +17,8 @@ const links = [{ label: "Accueil", to: "/", icon: House }, ...sections];
           :to="link.to"
           prefetch-on="interaction"
           class="navbar-link"
-          :class="{ 'navbar-link--active': link.to === '/projets' && route.name === 'projects-slug' }"
-          :aria-current="link.to === '/projets' && route.name === 'projects-slug'
+          :class="{ 'navbar-link--active': link.to === '/projets/' && route.name === 'projects-slug' }"
+          :aria-current="link.to === '/projets/' && route.name === 'projects-slug'
             ? 'location'
             : currentPath === link.to ? 'page' : undefined"
           @click="$emit('navigate')"

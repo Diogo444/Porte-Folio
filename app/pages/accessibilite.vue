@@ -50,7 +50,7 @@ useSeo(
         Si vous rencontrez une difficulté d’accès à un contenu ou une fonctionnalité de ce site,
         merci de me le signaler par e-mail à
         <a :href="`mailto:${siteIdentity.email}`">{{ siteIdentity.email }}</a> ou via la
-        <NuxtLink to="/contact" prefetch-on="interaction">page Contact</NuxtLink>.
+        <NuxtLink to="/contact/" prefetch-on="interaction">page Contact</NuxtLink>.
         Je m’engage à vous répondre rapidement et à corriger le problème identifié.
       </p>
     </section>

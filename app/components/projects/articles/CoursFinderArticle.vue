@@ -171,7 +171,7 @@ import MagicButton from "~/components/ui/MagicButton.vue";
     <p>Le prototype n’est pas disponible en ligne, mais son code source reste consultable sur GitHub.</p>
     <div class="article-actions">
       <MagicButton to="https://github.com/Diogo444/CoursFinder">Voir CoursFinder sur GitHub</MagicButton>
-      <MagicButton to="/projets" internal variant="secondary">← Découvrir mes autres projets</MagicButton>
+      <MagicButton to="/projets/" internal variant="secondary">← Découvrir mes autres projets</MagicButton>
     </div>
   </ProjectArticleSection>
 </template>

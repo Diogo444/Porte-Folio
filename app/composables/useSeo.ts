@@ -12,7 +12,7 @@ type SeoOptions = {
 };
 
 export function useSeo(title: string, description: string, options: SeoOptions = {}) {
-  const path = useRoute().path.replace(/\/+$/, "") || "/";
+  const path = useRoute().path.replace(/\/+$/, "") + "/";
   const canonical = new URL(path, siteUrl).href;
   const image = options.image;
   const socialImage = image ? new URL(image.src, siteUrl).href : logo;

@@ -3,7 +3,7 @@ import { CodeXml, Layers, Mail, UserRound } from "lucide-vue-next";
 export const sections = [
   {
     label: "Projets",
-    to: "/projets",
+    to: "/projets/",
     icon: Layers,
     card: {
       title: "Mes projets",
@@ -13,7 +13,7 @@ export const sections = [
   },
   {
     label: "Compétences",
-    to: "/competences",
+    to: "/competences/",
     icon: CodeXml,
     card: {
       title: "Mes compétences",
@@ -23,7 +23,7 @@ export const sections = [
   },
   {
     label: "Parcours",
-    to: "/parcours",
+    to: "/parcours/",
     icon: UserRound,
     card: {
       title: "Mon parcours",
@@ -33,7 +33,7 @@ export const sections = [
   },
   {
     label: "Contact",
-    to: "/contact",
+    to: "/contact/",
     icon: Mail,
     card: {
       title: "Me contacter",

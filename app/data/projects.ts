@@ -31,7 +31,7 @@ export const projects: Project[] = [
       width: 640,
       height: 325
     },
-    to: "/projects/ginku",
+    to: "/projects/ginku/",
     color: "pink"
   },
   {
@@ -46,7 +46,7 @@ export const projects: Project[] = [
       width: 640,
       height: 400
     },
-    to: "/projects/miam-dv",
+    to: "/projects/miam-dv/",
     color: "blue"
   },
   {
@@ -61,7 +61,7 @@ export const projects: Project[] = [
       width: 640,
       height: 312
     },
-    to: "/projects/coursfinder",
+    to: "/projects/coursfinder/",
     color: "cyan"
   },
   {
@@ -76,7 +76,7 @@ export const projects: Project[] = [
       width: 640,
       height: 314
     },
-    to: "/projects/qrela",
+    to: "/projects/qrela/",
     color: "gold"
   }
 ];
