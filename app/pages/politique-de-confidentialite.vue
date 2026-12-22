@@ -145,7 +145,7 @@ useHead({
           <strong>E-mail :</strong>{{ ' ' }}<a :href="`mailto:${siteIdentity.email}`">{{ siteIdentity.email }}</a>
         </li>
         <li>
-          <strong>Page de contact :</strong>{{ ' ' }}<NuxtLink to="/contact" prefetch-on="interaction">diogo-andrade.org/contact</NuxtLink>
+          <strong>Page de contact :</strong>{{ ' ' }}<NuxtLink to="/contact/" prefetch-on="interaction">diogo-andrade.org/contact</NuxtLink>
         </li>
       </ul>
     </section>

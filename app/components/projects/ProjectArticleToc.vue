@@ -17,7 +17,7 @@ const titleId = useId();
         </a>
       </li>
     </ul>
-    <NuxtLink to="/projets" prefetch-on="interaction" class="article-toc__back">
+    <NuxtLink to="/projets/" prefetch-on="interaction" class="article-toc__back">
       <ArrowLeft :size="16" aria-hidden="true" />
       Retour aux projets
     </NuxtLink>

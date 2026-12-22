@@ -171,7 +171,7 @@ import MagicButton from "~/components/ui/MagicButton.vue";
     <div class="article-actions">
       <MagicButton to="https://miamdv.diogo-andrade.org/">Voir l’application</MagicButton>
       <MagicButton to="https://github.com/Diogo444/Miam-DV" variant="secondary">Consulter le dépôt GitHub</MagicButton>
-      <MagicButton to="/projets" internal variant="secondary">Découvrir mes autres projets</MagicButton>
+      <MagicButton to="/projets/" internal variant="secondary">Découvrir mes autres projets</MagicButton>
     </div>
   </ProjectArticleSection>
 </template>

@@ -145,7 +145,7 @@ import MagicButton from "~/components/ui/MagicButton.vue";
     <p>L’outil est disponible gratuitement, sans inscription et directement depuis votre navigateur.</p>
     <div class="article-actions">
       <MagicButton to="https://qrela.diogo-andrade.org/">Essayer Qrela</MagicButton>
-      <MagicButton to="/projets" internal variant="secondary">Voir mes autres projets</MagicButton>
+      <MagicButton to="/projets/" internal variant="secondary">Voir mes autres projets</MagicButton>
     </div>
   </ProjectArticleSection>
 </template>

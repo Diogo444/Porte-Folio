@@ -6,9 +6,9 @@ export type LegalLink = {
 };
 
 export const legalLinks: readonly LegalLink[] = [
-  { label: "Mentions légales", to: "/mentions-legales" },
-  { label: "Politique de confidentialité", to: "/politique-de-confidentialite" },
-  { label: "Accessibilité", to: "/accessibilite" }
+  { label: "Mentions légales", to: "/mentions-legales/" },
+  { label: "Politique de confidentialité", to: "/politique-de-confidentialite/" },
+  { label: "Accessibilité", to: "/accessibilite/" }
 ];
 
 export const siteIdentity = {

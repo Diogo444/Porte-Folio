@@ -4,11 +4,11 @@ import FooterColumn from "./FooterColumn.vue";
 import { sections } from "~/data/navigation";
 
 const route = useRoute();
-const currentPath = computed(() => route.path.replace(/\/+$/, "") || "/");
+const currentPath = computed(() => route.path.replace(/\/+$/, "") + "/");
 const links = [{ label: "Accueil", to: "/", icon: House }, ...sections];
 
 function isProjectArticle(to: string) {
-  return to === "/projets" && route.name === "projects-slug";
+  return to === "/projets/" && route.name === "projects-slug";
 }
 </script>
 
