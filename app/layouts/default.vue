@@ -25,7 +25,8 @@ watch(() => route.path, () => {
   <div class="app-layout">
     <FantasyBackground
       :fixed="fixedBackgroundPages.has(String(route.name))"
-      :fetch-priority="route.name === 'contact' ? 'low' : 'high'"
+      fetch-priority="low"
+      :loading="route.name === 'index' || route.name === 'contact' ? 'eager' : 'lazy'"
     />
     <a href="#main-content" class="skip-link">
       Aller au contenu principal

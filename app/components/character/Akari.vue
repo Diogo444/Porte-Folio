@@ -55,7 +55,8 @@ const image = computed(() => {
       class="akari-character"
       v-bind="image"
       alt=""
-      fetchpriority="high"
+      :fetchpriority="standing || compact ? 'low' : 'high'"
+      :loading="standing || compact ? 'lazy' : 'eager'"
       decoding="async"
     />
   </aside>
