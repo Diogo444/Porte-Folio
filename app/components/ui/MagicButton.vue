@@ -5,6 +5,7 @@ withDefaults(defineProps<{
   variant?: "primary" | "secondary";
   to?: string;
   internal?: boolean;
+  download?: boolean;
 }>(), {
   variant: "primary"
 });
@@ -15,6 +16,7 @@ withDefaults(defineProps<{
     :is="to ? (internal ? NuxtLink : 'a') : 'button'"
     :to="to && internal ? to : undefined"
     :href="to && !internal ? to : undefined"
+    :download="download || undefined"
     :prefetch-on="to && internal ? 'interaction' : undefined"
     :type="to ? undefined : 'button'"
     class="magic-button"

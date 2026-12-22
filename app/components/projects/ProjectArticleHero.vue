@@ -154,8 +154,8 @@ const icons = {
 
 @media (width < 75rem), (orientation: portrait) {
   .article-hero__title {
-    min-height: 7rem;
-    padding-inline-start: 5.75rem;
+    min-height: 0;
+    padding-inline-start: 0;
     font-size: clamp(2.1rem, 6cqi, 3rem);
   }
 
@@ -194,21 +194,6 @@ const icons = {
   }
 }
 
-@media (width < 23rem) {
-  .article-hero__title {
-    padding-inline-start: 0;
-    text-align: center;
-  }
-
-  .article-hero__subtitle {
-    display: grid;
-    align-items: center;
-    min-height: 7.5rem;
-    padding-inline-start: 5.5rem;
-    text-align: start;
-  }
-}
-
 /* Sur tablette, la présentation accompagne la capture sous un titre commun. */
 @media (48rem <= width < 75rem), (width >= 48rem) and (orientation: portrait) {
   .article-hero {
@@ -218,8 +203,8 @@ const icons = {
   }
 
   .article-hero__title {
-    min-height: 8rem;
-    padding-inline-start: 7.25rem;
+    min-height: 0;
+    padding-inline-start: 0;
   }
 
   .article-hero__preview {

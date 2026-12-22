@@ -119,7 +119,7 @@ export default defineNuxtConfig({
 
       link: [
         { rel: "manifest", href: "/site.webmanifest" },
-        { rel: "icon", href: "/branding/logo-da.svg", type: "image/svg+xml" },
+        { rel: "icon", href: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
         { rel: "apple-touch-icon", href: "/assets/img/apple-touch-icon.png" },
       ],
     },

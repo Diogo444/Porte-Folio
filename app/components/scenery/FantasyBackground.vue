@@ -2,6 +2,7 @@
 defineProps<{
   fixed?: boolean;
   fetchPriority: "high" | "low";
+  loading: "eager" | "lazy";
 }>();
 </script>
 
@@ -25,7 +26,7 @@ defineProps<{
       height="941"
       alt=""
       :fetchpriority="fetchPriority"
-      loading="eager"
+      :loading="loading"
       decoding="async"
     />
   </picture>

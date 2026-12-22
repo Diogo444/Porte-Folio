@@ -22,10 +22,8 @@ import MagicButton from "~/components/ui/MagicButton.vue";
 
 <template>
   <ProjectArticleSection :section="sections.need">
-    <p>À l’internat, les menus étaient principalement communiqués sur papier. Des adaptations pouvaient être proposées, notamment avec des caractères agrandis, mais ce format n’était pas toujours pratique à consulter ou disponible au moment où l’on en avait besoin.</p>
-    <p>J’ai donc imaginé une application permettant de retrouver les menus de la semaine depuis n’importe quel appareil. Mon objectif n’était pas uniquement de reproduire le document papier à l’écran, mais d’organiser les informations de manière plus claire : un jour, un repas et une catégorie de plat à la fois.</p>
-    <p>Miam DV reste un projet personnel. Il s’inspire directement de situations que je connais en tant que personne malvoyante et de mes échanges avec d’autres personnes déficientes visuelles.</p>
-    <p>Le projet a progressivement évolué vers une application complète, avec une interface publique développée sous Angular, une administration protégée, une API NestJS, une base de données MySQL et un serveur MCP facilitant la publication des menus.</p>
+    <p>À l’internat, les menus étaient surtout communiqués sur papier, un format qui n’était pas toujours disponible ou pratique à consulter. J’ai créé Miam DV pour retrouver les menus de la semaine sur téléphone ou ordinateur et présenter chaque jour, repas et catégorie de plat clairement.</p>
+    <p>Ce projet personnel s’inspire de mon expérience de personne malvoyante et de mes échanges avec d’autres personnes déficientes visuelles. Il comprend une interface publique Angular, une administration protégée, une API NestJS, une base MySQL et un serveur MCP pour faciliter la publication des menus.</p>
   </ProjectArticleSection>
 
   <ProjectArticleSection :section="sections.facts">

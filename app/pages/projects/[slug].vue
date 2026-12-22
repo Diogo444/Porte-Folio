@@ -157,7 +157,13 @@ useHead({
 
 @media (width < 23rem) {
   .project-article-page__guide {
-    margin-block-start: 3.75rem;
+    display: none;
+  }
+}
+
+@media (width < 75rem), (orientation: portrait) {
+  .project-article-page__guide {
+    display: none;
   }
 }
 

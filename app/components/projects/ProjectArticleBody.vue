@@ -15,12 +15,33 @@ function closeContents(event: MouseEvent) {
     (event.currentTarget as HTMLDetailsElement).open = false;
   }
 }
+
+function closeContentsOnFocusLeave(event: FocusEvent) {
+  const contents = event.currentTarget as HTMLDetailsElement;
+  if (event.relatedTarget instanceof Node && !contents.contains(event.relatedTarget)) {
+    contents.open = false;
+  }
+}
+
+function closeContentsOnEscape(event: KeyboardEvent) {
+  if (event.key !== "Escape") return;
+  const contents = event.currentTarget as HTMLDetailsElement;
+  if (!contents.open) return;
+  event.preventDefault();
+  contents.open = false;
+  contents.querySelector("summary")?.focus();
+}
 </script>
 
 <template>
   <ProjectPanel :color="color" :stars="false" deep>
     <div class="article-body">
-      <details class="article-body__mobile-toc" @click="closeContents">
+      <details
+        class="article-body__mobile-toc"
+        @click="closeContents"
+        @focusout="closeContentsOnFocusLeave"
+        @keydown="closeContentsOnEscape"
+      >
         <summary>
           <List :size="19" aria-hidden="true" />
           Sommaire de l’article
@@ -40,6 +61,7 @@ function closeContents(event: MouseEvent) {
 <style scoped>
 .article-body {
   --reading-height: clamp(16rem, 50dvh, 30rem);
+  --toc-height: clamp(12rem, 50dvh, 30rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
@@ -99,7 +121,7 @@ function closeContents(event: MouseEvent) {
   position: absolute;
   inset-inline: -1px;
   top: 100%;
-  max-height: var(--reading-height);
+  max-height: var(--toc-height);
   overflow-y: auto;
   padding: 0.5rem 0.75rem 0.75rem;
   border: 1px solid var(--accent);
@@ -121,6 +143,20 @@ function closeContents(event: MouseEvent) {
   padding-block: 0.15rem 0.5rem;
   padding-inline-end: 0.5rem;
   align-content: start;
+}
+
+@media (width < 75rem), (orientation: portrait) {
+  .article-body {
+    --reading-height: auto;
+  }
+
+  .article-body__reading {
+    height: auto;
+    overflow: visible;
+    overscroll-behavior-y: auto;
+    scrollbar-gutter: auto;
+    padding-inline-end: 0;
+  }
 }
 
 .article-body__reading:focus-visible {

@@ -10,7 +10,7 @@ const technologies = [
     color: "var(--color-pink-200)"
   },
   {
-    label: "Vue",
+    label: "Vue.js",
     icon: siVuedotjs,
     color: "var(--color-purple-200)"
   },
@@ -94,7 +94,7 @@ const technologies = [
 
   .technology {
     gap: 0.35em;
-    font-size: clamp(0.75rem, 2.25cqi, 1.25rem);
+    font-size: clamp(0.875rem, 2.25cqi, 1.25rem);
     text-shadow: 0 1px 3px var(--color-night-950), 0 0 5px var(--color-night-950);
   }
 

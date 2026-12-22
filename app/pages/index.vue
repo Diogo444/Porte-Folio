@@ -2,26 +2,52 @@
 import Akari from "~/components/character/Akari.vue";
 import HomeHero from "~/components/home/HomeHero.vue";
 import HomeMagicNavigation from "~/components/home/HomeMagicNavigation.vue";
+import { profiles } from "~/data/contact";
 
 const url = useSeo(
   "Diogo Andrade – Développeur front-end à Besançon",
   "Découvrez mes projets Angular, Vue.js et TypeScript, mon parcours et mon approche de l’accessibilité numérique. Consultez mon CV ou contactez-moi."
 );
+const websiteId = new URL("/#website", url).href;
+const personId = new URL("/#person", url).href;
+const brandImage = new URL("/branding/logo-da.webp", url).href;
 
 useHead({
   script: [{
+    key: "home-structured-data",
     type: "application/ld+json",
     textContent: JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "ProfilePage",
-      url,
-      mainEntity: {
-        "@type": "Person",
-        name: "Diogo Andrade",
-        jobTitle: "Développeur front-end",
-        url,
-        knowsAbout: ["Angular", "Vue.js", "TypeScript", "Accessibilité numérique"]
-      }
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": websiteId,
+          name: "Diogo Andrade",
+          url,
+          publisher: { "@id": personId }
+        },
+        {
+          "@type": "Person",
+          "@id": personId,
+          name: "Diogo Andrade",
+          jobTitle: "Développeur front-end",
+          url,
+          sameAs: Object.values(profiles),
+          knowsAbout: ["Angular", "Vue.js", "Nuxt", "TypeScript", "Accessibilité numérique"]
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": new URL("/#webpage", url).href,
+          url,
+          isPartOf: { "@id": websiteId },
+          primaryImageOfPage: {
+            "@type": "ImageObject",
+            url: brandImage,
+            caption: "Monogramme Diogo Andrade"
+          },
+          mainEntity: { "@id": personId }
+        }
+      ]
     })
   }]
 });

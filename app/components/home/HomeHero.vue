@@ -64,9 +64,10 @@ import HomeTechnologies from "./HomeTechnologies.vue";
       <MagicButton
         variant="secondary"
         to="/assets/CV/CV-Andrade-Diogo-HTML.pdf"
+        download
       >
         <FileText :size="24" aria-hidden="true" />
-        Mon CV
+        Télécharger mon CV <span class="sr-only">(PDF)</span>
       </MagicButton>
     </div>
   </section>
@@ -190,7 +191,7 @@ import HomeTechnologies from "./HomeTechnologies.vue";
 @media (width < 64rem), (orientation: portrait) {
   .hero-eyebrow {
     gap: 0.75em;
-    font-size: clamp(0.6875rem, 2.2cqi, 1.125rem);
+    font-size: clamp(0.875rem, 2.2cqi, 1.125rem);
     letter-spacing: 0.2em;
     margin-bottom: 0.3em;
   }
