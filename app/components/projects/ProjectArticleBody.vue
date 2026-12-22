@@ -61,6 +61,7 @@ function closeContentsOnEscape(event: KeyboardEvent) {
 <style scoped>
 .article-body {
   --reading-height: clamp(16rem, 50dvh, 30rem);
+  --toc-height: clamp(12rem, 50dvh, 30rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
@@ -120,7 +121,7 @@ function closeContentsOnEscape(event: KeyboardEvent) {
   position: absolute;
   inset-inline: -1px;
   top: 100%;
-  max-height: var(--reading-height);
+  max-height: var(--toc-height);
   overflow-y: auto;
   padding: 0.5rem 0.75rem 0.75rem;
   border: 1px solid var(--accent);
