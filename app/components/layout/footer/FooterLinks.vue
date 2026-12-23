@@ -39,13 +39,14 @@ function isProjectArticle(to: string) {
 <style scoped>
 .footer-links {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
   gap: 0.25rem 0.75rem;
   list-style: none;
 }
 
 .footer-links__item {
   display: inline-flex;
+  max-width: 100%;
   align-items: center;
   gap: 0.55rem;
   min-height: 2.75rem;

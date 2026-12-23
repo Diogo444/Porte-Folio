@@ -16,7 +16,7 @@ withDefaults(defineProps<{
     :is="to ? (internal ? NuxtLink : 'a') : 'button'"
     :to="to && internal ? to : undefined"
     :href="to && !internal ? to : undefined"
-    :download="download || undefined"
+    :download="download ? '' : undefined"
     :prefetch-on="to && internal ? 'interaction' : undefined"
     :type="to ? undefined : 'button'"
     class="magic-button"
@@ -33,6 +33,7 @@ withDefaults(defineProps<{
   justify-content: center;
   gap: 0.7em;
   min-height: max(2.75rem, 2.6em);
+  min-width: 0;
   max-width: 100%;
   padding: 0.5rem 1.5em;
 
@@ -44,6 +45,7 @@ withDefaults(defineProps<{
   font-weight: 700;
   line-height: 1.25;
   text-align: center;
+  overflow-wrap: anywhere;
   text-decoration: none;
   text-shadow: 0 1px 4px var(--color-purple-950);
 }
