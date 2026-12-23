@@ -20,9 +20,11 @@ const headingId = useId();
 <style scoped>
 .footer-column {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 0.65rem;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .footer-column__title {

@@ -92,13 +92,6 @@ const image = computed(() => {
   user-select: none;
 }
 
-/* Le personnage longe le bouton du CV, la bulle reste sous les actions. */
-@container (width >= 22rem) {
-  .akari-character {
-    margin-block-start: max(-14cqi, -7rem);
-  }
-}
-
 @media (width >= 64rem) and (orientation: landscape) {
   .akari {
     container-type: size;

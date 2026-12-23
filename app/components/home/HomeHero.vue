@@ -57,7 +57,7 @@ import HomeTechnologies from "./HomeTechnologies.vue";
     <div class="hero-actions">
       <MagicButton variant="primary" to="#explorer">
         <Sparkle :size="24" aria-hidden="true" />
-        Explorer mon univers
+        <span>Explorer mon univers</span>
         <ArrowRight :size="20" aria-hidden="true" />
       </MagicButton>
 
@@ -67,7 +67,7 @@ import HomeTechnologies from "./HomeTechnologies.vue";
         download
       >
         <FileText :size="24" aria-hidden="true" />
-        Télécharger mon CV <span class="sr-only">(PDF)</span>
+        <span>Télécharger mon CV <span class="sr-only">(PDF)</span></span>
       </MagicButton>
     </div>
   </section>
@@ -92,6 +92,8 @@ import HomeTechnologies from "./HomeTechnologies.vue";
 .hero-eyebrow {
   display: flex;
   align-items: center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   gap: 0.875em;
   margin-bottom: clamp(0.125rem, 2dvh - 0.8rem, 0.5rem);
 
@@ -243,7 +245,6 @@ import HomeTechnologies from "./HomeTechnologies.vue";
   }
 
   .hero-actions :deep(.magic-button--secondary) {
-    width: min(100%, max(8rem, 38cqi));
     padding-inline: 0.75em;
   }
 }

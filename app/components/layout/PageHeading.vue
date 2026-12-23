@@ -28,7 +28,9 @@ defineProps<{ title: string; description: string; titleId?: string }>();
 /* Préserver le contraste du titre devant les zones lumineuses du décor fixe. */
 .collection-heading::before {
   position: absolute;
-  inset: calc(-1 * var(--heading-fade-block)) calc(-1 * var(--heading-fade-inline));
+  inset:
+    calc(-1 * var(--heading-fade-block))
+    calc(-1 * min(var(--heading-fade-inline), var(--layout-padding)));
   z-index: -1;
   content: "";
   border-radius: 0.75rem;

@@ -49,14 +49,17 @@ import { siteIdentity } from "~/data/legal";
 <style scoped>
 .footer-brand {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   align-content: start;
   gap: 0.75rem;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .footer-brand__identity {
   display: inline-flex;
+  max-width: 100%;
   align-items: center;
   gap: 0.75rem;
   min-height: 2.75rem;
@@ -111,6 +114,8 @@ import { siteIdentity } from "~/data/legal";
 
 .footer-brand__cv {
   display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
   align-items: center;
   gap: 0.5rem;
   min-height: 2.75rem;

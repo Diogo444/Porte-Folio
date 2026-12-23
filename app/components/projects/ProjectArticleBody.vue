@@ -44,7 +44,7 @@ function closeContentsOnEscape(event: KeyboardEvent) {
       >
         <summary>
           <List :size="19" aria-hidden="true" />
-          Sommaire de l’article
+          <span>Sommaire de l’article</span>
           <ChevronDown class="article-body__chevron" :size="18" aria-hidden="true" />
         </summary>
         <ProjectArticleToc :sections="sections" />
@@ -105,6 +105,11 @@ function closeContentsOnEscape(event: KeyboardEvent) {
   display: none;
 }
 
+.article-body__mobile-toc summary span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .article-body__mobile-toc summary svg {
   flex-shrink: 0;
 }
@@ -161,6 +166,21 @@ function closeContentsOnEscape(event: KeyboardEvent) {
 
 .article-body__reading:focus-visible {
   outline-offset: 0.35rem;
+}
+
+@container (width < 20rem) {
+  .article-body {
+    padding-inline: 6cqi;
+  }
+
+  .article-body__mobile-toc summary {
+    gap: 0.4em;
+    padding-inline: min(0.75rem, 4cqi);
+  }
+
+  .article-body__mobile-toc summary > svg:first-child {
+    display: none;
+  }
 }
 
 @media (height < 25rem) {
