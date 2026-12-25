@@ -6,47 +6,80 @@ import NavbarLinks from "./navigation/NavbarLinks.vue";
 const isOpen = ref(false);
 const toggle = useTemplateRef("toggle");
 const header = useTemplateRef("header");
+const mobileMenu = useTemplateRef("mobileMenu");
+
+function openMenu() {
+  if (!mobileMenu.value || !header.value) return;
+  mobileMenu.value.style.top = `${header.value.getBoundingClientRect().top}px`;
+  mobileMenu.value.showModal();
+  isOpen.value = true;
+}
 
 function closeMenu() {
-  if (!isOpen.value) return;
+  mobileMenu.value?.close();
   isOpen.value = false;
-  toggle.value?.focus();
 }
 
-function closeOutside(event: Event) {
-  if (event.target instanceof Node && !header.value?.contains(event.target)) {
-    isOpen.value = false;
-  }
-}
+let resizeObserver: ResizeObserver | undefined;
 
-watchEffect((onCleanup) => {
-  if (!isOpen.value) return;
-  document.addEventListener("pointerdown", closeOutside);
-  document.addEventListener("focusin", closeOutside);
-  onCleanup(() => {
-    document.removeEventListener("pointerdown", closeOutside);
-    document.removeEventListener("focusin", closeOutside);
+onMounted(() => {
+  resizeObserver = new ResizeObserver(() => {
+    // Suivre le breakpoint CSS, y compris si la taille de police change.
+    if (isOpen.value && toggle.value?.getClientRects().length === 0) {
+      closeMenu();
+    }
   });
+  if (header.value) resizeObserver.observe(header.value);
+});
+
+onBeforeUnmount(() => {
+  resizeObserver?.disconnect();
+  closeMenu();
 });
 </script>
 
 <template>
-  <header ref="header" class="navbar" @keydown.esc="closeMenu">
+  <header ref="header" class="navbar">
     <div class="navbar__container">
-      <NavbarBrand @click="isOpen = false" />
+      <NavbarBrand />
       <button
         ref="toggle"
         type="button"
         class="navbar__toggle"
-        aria-controls="primary-navigation"
+        aria-controls="mobile-navigation-dialog"
+        aria-haspopup="dialog"
         :aria-expanded="isOpen"
-        :aria-label="isOpen ? 'Fermer le menu' : 'Ouvrir le menu'"
-        @click="isOpen = !isOpen"
+        aria-label="Ouvrir le menu"
+        @click="openMenu"
       >
-        <component :is="isOpen ? X : Menu" :size="28" aria-hidden="true" />
+        <Menu :size="28" aria-hidden="true" />
       </button>
       <NavbarLinks id="primary-navigation" class="navbar__links" @navigate="closeMenu" />
     </div>
+
+    <dialog
+      id="mobile-navigation-dialog"
+      ref="mobileMenu"
+      class="navbar__dialog"
+      aria-label="Menu de navigation"
+      aria-modal="true"
+      @close="isOpen = false"
+      @click.self="closeMenu"
+    >
+      <div class="navbar__container">
+        <NavbarBrand @click="closeMenu" />
+        <button
+          type="button"
+          class="navbar__toggle navbar__close"
+          aria-label="Fermer le menu"
+          autofocus
+          @click="closeMenu"
+        >
+          <X :size="28" aria-hidden="true" />
+        </button>
+      </div>
+      <NavbarLinks class="navbar__mobile-links" @navigate="closeMenu" />
+    </dialog>
   </header>
 </template>
 
@@ -73,6 +106,26 @@ watchEffect((onCleanup) => {
 
 .navbar__toggle {
   display: none;
+}
+
+.navbar__dialog {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  color: var(--color-text-primary);
+  background: linear-gradient(160deg, var(--color-night-800), #221943);
+  border: 0;
+  border-bottom: 1px solid var(--navbar-border);
+  box-shadow: 0 1rem 2rem rgb(11 10 31 / 55%);
+}
+
+.navbar__dialog::backdrop {
+  background: transparent;
 }
 
 @container (width < 69rem) {
@@ -104,25 +157,18 @@ watchEffect((onCleanup) => {
     outline-offset: 0;
   }
 
-  .navbar__toggle:is(:hover, [aria-expanded="true"]) {
+  .navbar__toggle:hover,
+  .navbar__close {
     background: var(--navbar-active-gradient);
   }
 
-  .navbar__toggle[aria-expanded="false"] + .navbar__links {
+  .navbar__links {
     display: none;
   }
 
-  /* Le panneau se déplie sous la barre sans déplacer le décor. */
-  .navbar__links {
-    position: absolute;
-    inset-inline: 0;
-    top: 100%;
-    max-height: calc(100dvh - var(--navbar-height));
-    overflow: auto;
+  .navbar__mobile-links {
     padding: 0.75rem max(var(--layout-padding), (100% - 45rem) / 2);
-    background: linear-gradient(160deg, var(--color-night-800), #221943);
-    border-block: 1px solid var(--navbar-border);
-    box-shadow: 0 1rem 2rem rgb(11 10 31 / 55%);
+    border-top: 1px solid var(--navbar-border);
   }
 }
 </style>
